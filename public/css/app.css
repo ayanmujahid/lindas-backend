@@ -1,0 +1,55 @@
+@import url(https://fonts.googleapis.com/css2?family=Audiowide&display=swap);
+.loginscreen {
+  background-color: black;
+}
+
+.height-100vh {
+  height: 100vh;
+}
+
+.ck-content > * {
+  color: black;
+}
+
+.main-display-layout {
+  display: flex;
+  gap: 10px;
+  background: #f6f7f9;
+  min-height: 100vh;
+}
+
+.theme--light.v-navigation-drawer {
+  background-color: #345135 !important;
+}
+
+.theme--dark.v-app-bar.v-toolbar.v-sheet {
+  background-color: #345135 !important;
+}
+
+.theme--dark.v-footer > div {
+  background-color: #343140 !important;
+}
+
+.new-side-active {
+  background: #ff9600;
+  opacity: 1;
+  color: white !important;
+}
+
+.new-side-active > * {
+  color: white !important;
+}
+
+.panel-gapping {
+  gap: 10px;
+}
+
+.d-show-onsmall {
+  display: none !important;
+}
+
+@media (min-width: 386px) and (max-width: 1263px) {
+  .d-show-onsmall {
+    display: block !important;
+  }
+}

@@ -1,0 +1,1 @@
+<h3>You are successfully register</h3>
