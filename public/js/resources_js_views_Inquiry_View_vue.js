@@ -1,5 +1,5 @@
 "use strict";
-(self["webpackChunk"] = self["webpackChunk"] || []).push([["resources_js_views_Inquiry_View_vue"],{
+(self["webpackChunklinda_backend"] = self["webpackChunklinda_backend"] || []).push([["resources_js_views_Inquiry_View_vue"],{
 
 /***/ "./resources/js/views/Inquiry/View.vue":
 /*!*********************************************!*\

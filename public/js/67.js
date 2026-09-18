@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunklinda_backend=self.webpackChunklinda_backend||[]).push([[67],{6719:(e,n,l)=>{l.r(n),l.d(n,{default:()=>u});const u=(0,l(1900).Z)({},function(){return(0,this._self._c)("router-view")},[],!1,null,null,null).exports}}]);

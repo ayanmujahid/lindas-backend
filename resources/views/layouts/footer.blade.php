@@ -1,71 +1,147 @@
-<footer>
-	<div class="container">
-		<div class="row">
-			<div class="col-md-1"></div>
-			<div class="col-md-3">
-				<div class="footer-logo">
-					<img src="{{url('assets/images/footer-logo.png')}}">
-					@if(isset($setting_value))
-						@if(isset($setting_value->description))<p>{{$setting_value->description}}</p>@endif
-						<div class="socia-icons">
-							<ul>
-								@if(isset($setting_value->instagram))<li><a href="{{$setting_value->instagram}}"><i class="fa-brands fa-instagram"></i></a></li>@endif
-								@if(isset($setting_value->linkedin))<li><a href="{{$setting_value->linkedin}}"><i class="fa-brands fa-linkedin"></i></a></li>@endif
-								@if(isset($setting_value->twitter))<li><a href="{{$setting_value->twitter}}"><i class="fa-brands fa-twitter"></i></a></li>@endif
-								@if(isset($setting_value->youtube))<li><a href="{{$setting_value->youtube}}"><i class="fa-brands fa-youtube"></i></a></li>@endif
-							</ul>
-						</div>
-					@endif
-				</div>
-			</div>
-			<div class="col-md-1"></div>
+<footer class="bg-black text-[#D4AF37]">
+  <div class="container mx-auto px-3 py-10">
 
-			<div class="col-md-2">
-				<div class="footer-links">
-					<h4>quick links</h4>
-					<ul>
-						<li><a href="{{ route('shop') }}">Shop</a></li>
-						@if(isset($global_categories))
-							@foreach($global_categories as $global_categories)
-								<li><a href="{{ route('shop') }}?cat={{$global_categories->slug}}">{{$global_categories->name}}</a></li>
-							@endforeach
-						@endif
-					</ul>
-				</div>
-			</div>
+    <div class="footer-grid grid grid-cols-4 gap-4 items-center lg:text-left">
 
-			<div class="col-md-2">
-				<div class="footer-links">
-					<h4>Help Center</h4>
-					<ul>
-						<li><a href="javascript:void(0)">Track Order</a></li>
-						<li><a href="javascript:void(0)">About </a></li>
-						<li><a href="javascript:void(0)">Want To Collab</a></li>
-						<li><a href="javascript:void(0)">Privacy Policy</a></li>
-					</ul>
-				</div>
-			</div>
+      <!-- Left Logo -->
+          <div class="flex justify-center lg:justify-start items-center">
+      <img src="{{url('assets/images/logo-new.png')}}" alt="Linda Boutique"
+          class="h-20 lg:h-52 object-contain">
+  </div>
+      <!-- Quick Links -->
+      <div>
+    <h4 class="text-xs lg:text-lg font-semibold mb-3" style="color:#D4AF37 !important;">
+        QUICK LINKS
+    </h4>
 
-			<div class="col-md-2">
-				<div class="footer-links">
-					<h4>Contact Us</h4>
-					<ul>
-						@if(isset($setting_value))
-							@if(isset($setting_value->contact))<li><a href="tel:{{$setting_value->contact}}"> {{$setting_value->contact}} </a></li>@endif
-							@if(isset($setting_value->email)) <li><a href="mailto:{{$setting_value->contact}}"> {{$setting_value->email}} </a></li>@endif
-						@endif
-					</ul>
-				</div>
-			</div>
-			<div class="col-md-1"></div>
+    <ul class="space-y-1 text-[13px] lg:text-sm">
 
-		</div>
-	</div>
-	<div class="copy-right">
-		<p>©2024 - <a href="javascript:void(0)">Website Design Valley</a> - All rights reserved.</p>
-	</div>
+        <li>
+            <a href="{{route('aboutUs')}}" style="color:#D4AF37 !important;">
+                About Us
+            </a>
+        </li>
+
+        <li>
+            <a href="{{route('faqs')}}" style="color:#D4AF37 !important;">
+                FAQ
+            </a>
+        </li>
+
+        <li>
+            <a href="#" style="color:#D4AF37 !important;">
+                Store Policy
+            </a>
+        </li>
+
+        <li>
+            <a href="{{route('returnPolicy')}}" style="color:#D4AF37 !important;">
+                Return Policy
+            </a>
+        </li>
+
+        <li>
+            <a href="{{route('shipping')}}" style="color:#D4AF37 !important;">
+                Shipping
+            </a>
+        </li>
+
+        <li>
+    <a href="https://wa.me/13479440356?text=Hi%2C%20I%27d%20like%20to%20chat%20with%20you." 
+       target="_blank" 
+       rel="noopener" 
+       style="color:#D4AF37 !important;">
+        Chat With Us
+    </a>
+</li>
+
+    </ul>
+</div>
+
+<!-- Customer -->
+<div>
+    <h4 class="text-xs lg:text-lg font-semibold mb-3" style="color:#D4AF37 !important;">
+        CUSTOMER
+    </h4>
+
+    <ul class="space-y-1 text-[13px] lg:text-sm">
+
+        <li>
+            <a href="{{route('testimonials')}}" style="color:#D4AF37 !important;">
+                Reviews
+            </a>
+        </li>
+
+        <li>
+            <a href="#" style="color:#D4AF37 !important;">
+                Wish List
+            </a>
+        </li>
+
+        <li>
+            <a href="{{route('checkout.index')}}" style="color:#D4AF37 !important;">
+                Check Out
+            </a>
+        </li>
+
+        <li>
+            <a href="#" style="color:#D4AF37 !important;">
+                Contact
+            </a>
+        </li>
+        <li>
+            <a href="{{route('cart.index')}}" style="color:#D4AF37 !important;">
+                Cart
+            </a>
+        </li>
+        
+
+        <li>
+            <a href="#exampleModalToggle" data-bs-toggle="modal" style="color:#D4AF37 !important;">
+                Login
+            </a>
+        </li>
+
+    </ul>
+</div>
+      <!-- Contact -->
+      
+
+      <!-- Right Logo -->
+        <div class="flex justify-center lg:justify-end items-center">
+    <img src="{{url('assets/images/footer-2.png')}}" alt="Love of Fashion"
+      class="h-20 lg:h-52 object-contain">
+  </div>
+
+    </div>
+
+  </div>
+  <div class="text-center mt-8 text-xs lg:text-sm text-black py-3" style="background:linear-gradient(90deg, rgba(212,174,84,1) 0%, rgba(248,224,166,1) 47%, rgba(212,174,84,1) 100%) !important">
+    © Love of Fashion. All rights reserved.
+  </div>
+
+  <div class="text-center py-3 flex justify-center items-center space-x-4" style="background:linear-gradient(90deg, rgba(212,174,84,1) 0%, rgba(248,224,166,1) 47%, rgba(212,174,84,1) 100%) !important">
+    <!-- Visa -->
+    <img src="https://cdn.jsdelivr.net/npm/credit-card-logos@1.0.5/img/card-logo-visa.svg" alt="Visa" class="h-6">
+    <!-- Mastercard -->
+    <img src="https://cdn.jsdelivr.net/npm/credit-card-logos@1.0.5/img/card-logo-mastercard.svg" alt="Mastercard" class="h-6">
+    <!-- American Express -->
+    <img src="https://cdn.jsdelivr.net/npm/credit-card-logos@1.0.5/img/card-logo-amex.svg" alt="American Express" class="h-6">
+    <!-- Discover (Icons8 PNG) -->
+    <img src="https://img.icons8.com/color/48/000000/discover.png" alt="Discover" class="h-6">
+    <!-- PayPal (Icons8 PNG) -->
+    <img src="https://img.icons8.com/color/48/000000/paypal.png" alt="PayPal" class="h-6">
+    <!-- Cash App (Icons8 PNG) -->
+    <img src="https://img.icons8.com/color/48/000000/cash-app.png" alt="Cash App" class="h-6">
+    <!-- Zelle (Icons8 PNG) -->
+    <img src="https://img.icons8.com/color/48/000000/zelle.png" alt="Zelle" class="h-6">
+    <!-- Square (Icons8 PNG) -->
+    <img src="https://img.icons8.com/color/48/000000/square.png" alt="Square" class="h-6">
+
+  </div>
+
+
 </footer>
-
 
 
 <div class="modal fade" id="exampleModalToggle" aria-hidden="true" aria-labelledby="exampleModalToggleLabel" tabindex="-1">
@@ -76,7 +152,7 @@
         <div class="row">
         	<div class="col-md-5">
         		<div class="modal-img">
-        			<img src="{{url('assets/images/modal-img-1.png')}}">
+        			<img src="{{url('assets/images/logo-bg1.png')}}">
         		</div>
         	</div>
         	<div class="col-md-7">
@@ -135,7 +211,7 @@
         <div class="row">
         	<div class="col-md-5">
         		<div class="modal-img">
-        			<img src="{{ url('assets/images/modal-img-2.png') }}">
+        			<img src="{{ url('assets/images/logo-bg1.png') }}">
         		</div>
         	</div>
         	<div class="col-md-7">
@@ -184,6 +260,28 @@
     </div>
   </div>
 </div>
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/13479440356?text=Hi%2C%20I%27d%20like%20to%20chat%20with%20you."
+   class="whatsapp-float"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Chat with us on WhatsApp">
+
+    <i class="fab fa-whatsapp"></i>
+
+</a>
+
+<style>
+    @media (max-width: 767px){
+
+    .footer-grid ul li a{
+        white-space: nowrap;
+        font-size: 13px;
+        line-height: 22px;
+    }
+
+}
+</style>
 
 <script>
     $(document).ready(function() {

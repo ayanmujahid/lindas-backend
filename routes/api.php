@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\{RoleController, ManufacturerInquiryController, CartController , OrderController, UserController, ProductController, CategoryController, InquiryController, QuantityDiscountsTierController, MenuController, CouponController, ProductRatingController, SettingController };
 use App\Http\Controllers\Auth\ApiAuthController;
 use App\Models\Inquiry;
-
+use App\Http\Controllers\PaymentController;
 /*
 |--------------------------------------------------------------------------
 | API Routes

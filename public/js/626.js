@@ -1,1 +1,1 @@
-"use strict";(self.webpackChunk=self.webpackChunk||[]).push([[626],{4626:(e,n,u)=>{u.r(n),u.d(n,{default:()=>l});const l=(0,u(1900).Z)({},undefined,undefined,!1,null,null,null).exports}}]);
+"use strict";(self.webpackChunklinda_backend=self.webpackChunklinda_backend||[]).push([[626],{4626:(l,n,e)=>{e.r(n),e.d(n,{default:()=>d});const d=(0,e(1900).Z)({},void 0,void 0,!1,null,null,null).exports}}]);

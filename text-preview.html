@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coming Soon</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background:#0d0d0d;
+    color:#fff;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.container{
+    max-width:700px;
+    width:100%;
+    text-align:center;
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(212,175,55,0.25);
+    border-radius:20px;
+    padding:50px 30px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 0 40px rgba(212,175,55,0.15);
+}
+
+.badge{
+    display:inline-block;
+    background:linear-gradient(135deg,#d4af37,#f5d76e);
+    color:#111;
+    padding:10px 20px;
+    border-radius:50px;
+    font-weight:700;
+    margin-bottom:25px;
+    font-size:14px;
+    letter-spacing:1px;
+}
+
+h1{
+    font-size:48px;
+    color:#d4af37;
+    margin-bottom:15px;
+}
+
+.subtitle{
+    font-size:20px;
+    margin-bottom:25px;
+    color:#ffffff;
+}
+
+.message{
+    color:#cfcfcf;
+    line-height:1.8;
+    font-size:18px;
+}
+
+.loader{
+    width:70px;
+    height:70px;
+    border:4px solid rgba(212,175,55,0.2);
+    border-top:4px solid #d4af37;
+    border-radius:50%;
+    margin:35px auto;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    100%{
+        transform:rotate(360deg);
+    }
+}
+
+.footer{
+    margin-top:25px;
+    color:#999;
+    font-size:14px;
+}
+
+@media(max-width:768px){
+
+    .container{
+        padding:35px 20px;
+    }
+
+    h1{
+        font-size:34px;
+    }
+
+    .subtitle{
+        font-size:18px;
+    }
+
+    .message{
+        font-size:16px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="badge">
+        HOSTING CONFIGURATION IN PROGRESS
+    </div>
+
+    <h1>Coming Soon</h1>
+
+    <p class="subtitle">
+        Your Website is Almost Ready
+    </p>
+
+    <div class="loader"></div>
+
+    <p class="message">
+        We are currently completing the final hosting configuration and deployment process.
+        <br><br>
+        Everything is set up and being finalized.
+        Once the configuration is complete, the website will be pushed live and available shortly.
+        <br><br>
+        Thank you for your patience.
+    </p>
+
+    <div class="footer">
+        © 2026 All Rights Reserved
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -463,7 +463,7 @@
                             <span class="text-danger">{{ $errors->first('payment') }}</span>
                         @endif -->
                         
-                        <button type="submit" class="service-button">Pay ${{ $shipping + $total}} USD</button>
+                        <button type="submit" class="service-button" style="background: #000;">Pay ${{ $shipping + $total}} USD</button>
                     </div>
                     
                  
@@ -535,7 +535,9 @@
                                 <div class="row py-2 border-bottom">
                                     <div class="col-lg-3">
                                         <div class="checkout-product-image">
-                                            <img src="{{ $data['image'] }}" width="100%">
+                                            <img src="{{ !empty($data['image']) 
+    ? str_replace('https://loveoffashion.net/', 'https://loveoffashion.net/storage/', $data['image']) 
+    : asset('assets/images/no-image.png') }}" width="100%">
                                         </div>
                                     </div>
                                     <div class="col-lg-9">
@@ -552,7 +554,7 @@
                         @endif
                     </div>
                     <div class="check-button d-flex">
-                        <a class="service-button btn" href="{{ route('cart.index') }}">Edit Cart</a>
+                        <a class="service-button btn text-white" href="{{ route('cart.index') }}" style="background:#000;">Edit Cart</a>
                     </div>
                 </div>
             </div>

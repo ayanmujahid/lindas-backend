@@ -22,7 +22,7 @@
                 </v-card>
             </v-col> -->
             <v-col cols="5">
-                <v-card class="mx-auto text-center" color="green" dark>
+                <v-card class="mx-auto text-center" color="black" dark>
                     <v-card-text>
                         <v-sheet color="rgba(0, 0, 0, .12)">
                             <v-sparkline :value="yearGraphCountArrayValue" color="rgba(255, 255, 255, .7)" height="100" padding="24"
@@ -41,7 +41,7 @@
                 </v-card>
             </v-col>
             <v-col cols="6">
-                <v-card class="mx-auto text-center" color="green" dark>
+                <v-card class="mx-auto text-center" color="black" dark>
                     <v-card-text>
                         <v-sheet color="rgba(0, 0, 0, .12)">
                             <v-sparkline :value="graphCount" color="rgba(255, 255, 255, .7)" height="100" padding="24"

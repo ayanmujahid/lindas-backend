@@ -1,8 +1,8 @@
 <template>
     <div v-if="loggedIn">
-        <v-app-bar color="custom" dense dark>
+        <v-app-bar app color="custom" dense dark>
             <v-app-bar-nav-icon @click="showSidebarSmall" class="d-show-onsmall"></v-app-bar-nav-icon>
-            <v-toolbar-title style="font-family: 'Audiowide'; text-transform: uppercase;">Beer Goggles Distro - Backend</v-toolbar-title>
+            <v-toolbar-title class="text-truncate" style="font-family: 'Audiowide'; text-transform: uppercase; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;">LOVE OF FASHION - Backend</v-toolbar-title>
             <v-spacer></v-spacer>
             <v-menu left bottom>
                 <template v-slot:activator="{ on, attrs }">
@@ -77,7 +77,7 @@ export default {
             this.$router.push({ name: "auth.login" });
         },
         showSidebarSmall() {
-            this.$store.commit("setSideBarStatus", true);
+            this.$store.commit("updateDrawer", true);
         },
     },
     computed: {

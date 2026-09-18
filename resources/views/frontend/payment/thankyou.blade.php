@@ -1,11 +1,9 @@
 @extends('layouts.main')
+
 @section('content')
-    <section style="margin:75px 0">
-        <div class="d-flex justify-content-center">
-            <img src="{{ url('assets/images/thankyou.png') }}" alt="">
-        </div>
-        <div class="d-flex justify-content-center">
-            <p class="fs-6">Thank you for your order, your order is in progress, and it will arrive soon, have a wonderful day!</p>
-        </div>
-    </section>
+<div class="container py-5 text-center">
+    <h1>Payment Successful</h1>
+    <p>Your order has been placed successfully.</p>
+    <a href="{{ url('/') }}" class="btn btn-primary">Back to Home</a>
+</div>
 @endsection

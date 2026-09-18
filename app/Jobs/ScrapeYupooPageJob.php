@@ -53,7 +53,7 @@ class ScrapeYupooPageJob implements ShouldQueue
             ScrapeYupooAlbumJob::dispatch(
                 "https://wlls10.x.yupoo.com" . $albumLink,
                 $albumName
-            )->delay(now()->addSeconds(rand(2, 5)));
+            )->delay(now()->addSeconds(rand(5, 15)));
         });
     }
 }

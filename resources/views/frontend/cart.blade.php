@@ -1,248 +1,213 @@
-@extends ('layouts.main')
+@extends('layouts.main')
 @section('content')
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-	integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
-	crossorigin="anonymous" referrerpolicy="no-referrer" />
-<style>
-	input[type="radio"] {
-		display: none;
-		/* Hide the default radio button */
-	}
 
-	input[type="radio"]+label:before {
-		content: '';
-		/* Empty content */
-		display: inline-block;
-		width: 1.5em;
-		height: 1.5em;
-		border-radius: 50%;
-		border: 1px solid #999;
-		text-align: center;
-		line-height: 1em;
-		margin-right: 0.5em;
-	}
-
-	input[type="radio"]:checked+label:before {
-		content: "\f00c";
-		font-family: 'Font Awesome 6 Free';
-		font-size: 1em;
-		padding: 3px;
-		background: rgb(255, 0, 12);
-		color: white;
-		font-weight: bold;
-	}
-</style>
-<section class="cart-banner">
-	<div class="container">
-		<div class="cart-banner-text" data-aos="fade-up" data-aos-duration="1000">
-			<h1>Click To Collect</h1>
-		</div>
-	</div>
+<section class="collection-banner text-center py-10 bg-black text-white">
+    <h2 class="text-3xl font-bold tracking-widest">YOUR SHOPPING CART</h2>
+    <p class="text-sm text-gray-300 mt-2">Home / Cart</p>
 </section>
 
+<section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
 
-<section class="my-cart">
-	<div class="container">
-		<div class="my-car-title">
-			<h5>My Cart</h5>
-			<a href="{{route('shop')}}">Continue Shopping<img src="{{url('assets/images/back-arrow.png')}}"></a>
-		</div>
-		<div class="row bdrr">
-			<div class="col-md-4 col">
-				<h5>PRODUCT</h5>
-			</div>
-			<div class="col-md-3 col">
-				<h5>PRICE</h5>
-			</div>
-			<div class="col-md-3 col">
-				<h5>QTY</h5>
-			</div>
-			<div class="col-md-2 col">
-				<h5>TOTAL</h5>
-			</div>
-		</div>
-		@php
-		$total = 0;
-		@endphp
-		@if(isset($cart) && isset($cart['products']))
-			@foreach($cart['products'] as $key => $data)
-				@php
-					$productTotal = ($data['price'] * $data['qty'] );
-					$total = $total + $productTotal;
-				@endphp
-				<div class="row dell rel" id="cart-row-{{$key}}">
-					<div class="col-md-4">
-						<div class="product-sec">
-							<div>
-								<img src="{{ $data['image'] }}" style="width:150px">
-							</div>
-							<div>
-								<h5>{{$data['product']->product_name}}</h5>
-								<p>
-									@if(isset($data['is_variant']))
-								<div class="inner-row">
-									@php
-									$variationValueRows = $data['product']->variationoptions()->where('product_variation_id',
-									$data['variation_id'])->get();
-									$variation = $data['product']->variations()->where('id', $data['variation_id'])->first();
-									@endphp
-									@foreach($variationValueRows as $variationValueRow)
-									<p>{{$variationValueRow->optionvalue->product_option->label}} <span>:
-											<?php print $variationValueRow->optionvalue->value; ?>
-										</span></p>
-									@endforeach
-								</div>
-								@endif
-								</p>
-							</div>
-						</div>
-					</div>
-					<div class="col-md-3">
-						<div class="price-sec">
-							<h4>${{$data['price']}}.</h4>
-						</div>
-					</div>
-					<div class="col-md-3">
-						<div class="qty-sec">
-							<div class="quantity-counter">
-								<button class="decrement">-</button>
-								<label>{{$data['qty']}}</label>
-								<button class="increment">+</button>
-							</div>
-							<form action="{{ route('cart.update.qty', ['key' => $key]) }}" method="post">
-								@csrf
-								<input type="hidden" name="qty_value" value="{{$data['qty']}}">
-								<button class="fs-6" type="submit">Update</button>
-							</form>
-						</div>
+        <div class="grid lg:grid-cols-3 gap-10">
 
-					</div>
-					<div class="col-md-2">
-						<div class="total-sec">
-							<h5 class="unit-total-after-qty">${{$productTotal}}</h5>
-						</div>
-					</div>
+            <!-- LEFT: PRODUCTS -->
+            <div class="lg:col-span-2 space-y-6">
 
-					<button class="delete-product" onclick="deleteProduct('{{$key}}')"><img
-							src="{{url('assets/images/delete-product.png')}}"> </button>
-				</div>
-			@endforeach
-		@endif
-		@php
-		$totalaftershippingcost = $total;
-		@endphp
+                <h2 class="text-2xl font-semibold mb-4">Products</h2>
 
-		<form action="{{ route('checkout.index') }}" method="post">
-			@csrf
-			<div class="shipping">
-				<div class="row">
-					<div class="col-md-7">
-						<div class="shipping-left">
-							<h5>Choose shipping mode:</h5>
-							<ul>
-								<li>
-									<div>
-										<input type="radio" id="radio1" name="shippingValue" checked
-											onclick="updateShippping('free')" required value="free">
-										<label for="radio1" class="fs-6">Store pickup - <b>FREE</b></label>
-									</div>
+                @php $total = 0; @endphp
 
-									<div>
-										<input type="radio" id="radio2" name="shippingValue"
-											onclick="updateShippping('10')" required value="10">
-										<label for="radio2" class="fs-6">Delivery at home ( Under 2 - 4 day )
-											<b>+$10.00</b></label>
-									</div>
-								</li>
-							</ul>
-						</div>
-					</div>
-					<div class="col-md-5">
-						<div class="shipping-right">
-							<div class="row">
-								<div class="col-md-6">
-									<ul>
-										<li>SUBTOTAL TTC</li>
-										<li>SHIPPING</li>
-										<li class="total">TOTAL</li>
-									</ul>
-								</div>
-								<div class="col-md-6">
-									<ul>
-										<li class="clr">${{$total}}</li>
-										<li class="clr shipping-price">FREE</li>
-										<li class="total-price">${{ $totalaftershippingcost }}</li>
-									</ul>
-								</div>
-								<button>
-									<span>Checkout</span>
-									<span class="total-price">${{ $totalaftershippingcost }}</span>
-								</button>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</form>
-	</div>
+                @if(isset($cart) && isset($cart['products']))
+                    @foreach($cart['products'] as $key => $data)
+
+                        @php
+                            $productTotal = ($data['price'] * $data['qty']);
+                            $total += $productTotal;
+                        @endphp
+
+                        <div id="cart-row-{{$key}}"
+                             class="bg-white rounded-xl shadow-md p-4 flex flex-col md:flex-row gap-5 relative">
+
+                            <!-- IMAGE -->
+                            <div class="w-full md:w-32">
+                                <img src="{{ !empty($data['image']) 
+    ? str_replace('https://loveoffashion.net/', 'https://loveoffashion.net/storage/', $data['image']) 
+    : asset('assets/images/no-image.png') }}"
+     class="w-full h-32 object-cover rounded-lg border">
+                            </div>
+
+                            <!-- DETAILS -->
+                            <div class="flex-1">
+                                <h3 class="text-lg font-semibold text-gray-800">
+                                    {{ $data['product']->product_name }}
+                                </h3>
+
+                                @if(isset($data['is_variant']))
+                                    <div class="text-sm text-gray-500 mt-1">
+                                        @php
+                                            $variationValueRows = $data['product']
+                                                ->variationoptions()
+                                                ->where('product_variation_id', $data['variation_id'])
+                                                ->get();
+                                        @endphp
+
+                                        @foreach($variationValueRows as $variationValueRow)
+                                            <span class="block">
+                                                {{ $variationValueRow->optionvalue->product_option->label }} :
+                                                {{ $variationValueRow->optionvalue->value }}
+                                            </span>
+                                        @endforeach
+                                    </div>
+                                @endif
+
+                                <!-- PRICE -->
+                                <div class="mt-3 text-yellow-600 font-bold text-lg">
+                                    ${{ $data['price'] }}
+                                </div>
+
+                                <!-- QTY -->
+                                <div class="flex items-center gap-3 mt-4">
+
+                                    <button class="decrement px-3 py-1 border rounded bg-gray-100">-</button>
+
+                                    <label class="px-3">{{ $data['qty'] }}</label>
+
+                                    <button class="increment px-3 py-1 border rounded bg-gray-100">+</button>
+
+                                    <form action="{{ route('cart.update.qty', ['key' => $key]) }}"
+                                          method="post" class="flex items-center gap-2">
+                                        @csrf
+                                        <input type="hidden" name="qty_value" value="{{ $data['qty'] }}">
+                                        <button class="text-sm bg-black text-white px-3 py-1 rounded">
+                                            Update
+                                        </button>
+                                    </form>
+                                </div>
+
+                            </div>
+
+                            <!-- TOTAL + DELETE -->
+                            <div class="text-right">
+                                <div class="text-lg font-bold text-gray-800">
+                                    ${{ $productTotal }}
+                                </div>
+
+                                <button onclick="deleteProduct('{{$key}}')"
+                                        class="absolute top-3 right-3 text-black-500 hover:text-red-700 text-xl">
+                                    <i class="fa fa-trash"></i>
+                                </button>
+                            </div>
+
+                        </div>
+
+                    @endforeach
+                @endif
+
+            </div>
+
+            <!-- RIGHT: SUMMARY -->
+            @php $totalaftershippingcost = $total; @endphp
+
+            <form action="{{ route('checkout.index') }}" method="post"
+                  class="lg:col-span-1">
+                @csrf
+
+                <div class="bg-white shadow-xl rounded-xl p-6 sticky top-10">
+
+                    <h2 class="text-xl font-semibold mb-4">Order Summary</h2>
+
+                    <!-- SHIPPING -->
+                    <div class="mb-5">
+                        <p class="font-medium mb-2">Shipping</p>
+
+                        <label class="flex items-center gap-2 mb-2">
+                            <input type="radio" name="shippingValue"
+                                   value="free" checked
+                                   onclick="updateShippping('free')">
+                            United States (FREE)
+                        </label>
+
+                        <label class="flex items-center gap-2">
+                            <input type="radio" name="shippingValue"
+                                   value="35"
+                                   onclick="updateShippping('35')">
+                            International (+$35)
+                        </label>
+                    </div>
+
+                    <!-- TOTALS -->
+                    <div class="space-y-2 border-t pt-4">
+
+                        <div class="flex justify-between">
+                            <span>Subtotal</span>
+                            <span>${{ $total }}</span>
+                        </div>
+
+                        <div class="flex justify-between">
+                            <span>Shipping</span>
+                            <span class="shipping-price">FREE</span>
+                        </div>
+
+                        <div class="flex justify-between font-bold text-lg border-t pt-2">
+                            <span>Total</span>
+                            <span class="total-price">${{ $totalaftershippingcost }}</span>
+                        </div>
+
+                    </div>
+
+                    <!-- BUTTON -->
+                    <button class="w-full mt-6 bg-gradient-to-r from-yellow-400 to-yellow-600 text-black py-3 rounded-lg font-semibold">
+                        Checkout
+                    </button>
+
+                </div>
+            </form>
+
+        </div>
+    </div>
 </section>
 
 @endsection
 
 @push('js')
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
 <script>
-	$(document).ready(function () {
-		$('.increment, .decrement').click(function () {
-			var quantityElement = $(this).siblings('label');
-			console.log(quantityElement)
-			var quantity = parseInt(quantityElement.text());
-			if ($(this).hasClass('increment')) {
-				console.log(quantity)
-				quantity++;
-			} else {
-				console.log(quantity)
-				// Ensure quantity doesn't go below 1
-				quantity = Math.max(1, quantity - 1);
-			}
-			quantityElement.text(quantity); // Update the displayed quantity
+    function deleteProduct(cart_key) {
+        $.ajax({
+            url: '{{ route("cart.delete", ["cart_key" => ":cart_key"]) }}'.replace(':cart_key', cart_key),
+            type: 'get',
+            success: function (response) {
+                if (response.status) {
+                    $('#cart-row-' + cart_key).remove();
+                }
+            }
+        });
+    }
 
-			// Update the hidden input field with the new quantity value
-			$(this).closest('.qty-sec').find('input[name="qty_value"]').val(quantity);
-		});
-	});
+    $(document).on('click', '.increment, .decrement', function () {
+        let label = $(this).siblings('label');
+        let qty = parseInt(label.text());
 
+        if ($(this).hasClass('increment')) qty++;
+        else qty = Math.max(1, qty - 1);
 
-	function deleteProduct(cart_key) {
-		var cartRow = document.getElementById('cart-row-' + cart_key);
-		$.ajax({
-			url: '{{ route("cart.delete", ["cart_key" => ":cart_key"]) }}'.replace(':cart_key', cart_key),
-			type: 'get',
-			success: function (response) {
-				console.log(response)
-				if (response.status) {
-					if (cartRow) {
-						cartRow.remove();
-					}
-				}
-			},
-		});
-	}
+        label.text(qty);
+        $(this).closest('.flex').find('input[name="qty_value"]').val(qty);
+    });
 
-	function updateShippping(shippingValue) {
-		var totalvalue = {{ $total }}
+    function updateShippping(shippingValue) {
+        let total = {{ $total }};
 
-		if (shippingValue == 'free') {
-		$('.total-price').html('$' + totalvalue);
-		$('.shipping-price').html('FREE');
-		}
-		else {
-			var newTotal = totalvalue + parseFloat(shippingValue);
-			$('.total-price').html('$' + newTotal);
-
-			$('.shipping-price').html('$' + parseFloat(shippingValue));
-		}
-	};
-
+        if (shippingValue === 'free') {
+            $('.shipping-price').text('FREE');
+            $('.total-price').text('$' + total);
+        } else {
+            let newTotal = total + parseFloat(shippingValue);
+            $('.shipping-price').text('$' + shippingValue);
+            $('.total-price').text('$' + newTotal);
+        }
+    }
 </script>
 @endpush

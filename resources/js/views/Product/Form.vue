@@ -88,7 +88,7 @@
                         <v-col v-if="form.type==1" cols="12" sm="12" class="pa-5 my-5" style="box-shadow: 0 0 10px silver;">
                             <label>Create Labels</label>
                             <v-row class="align-center">
-                                <v-col cols="10" sm="10" class="pb-0">
+                                <v-col cols="12" sm="10" class="pb-0">
                                     <v-combobox
                                         v-model="variantLabels"
                                         :search-input.sync="searchLabels"
@@ -109,68 +109,71 @@
                                     </template>
                                     </v-combobox>
                                 </v-col>
-                                <v-col cols="2" sm="2" class="pb-0">
-                                    <v-btn @click="generateLabels" small elevation="1">Generate Labels</v-btn>
+                                <v-col cols="12" sm="2" class="pb-0">
+                                    <v-btn block @click="generateLabels" small elevation="1">Generate Labels</v-btn>
                                 </v-col>
                             </v-row>
                         </v-col>
                         <v-col cols="12" sm="12" v-if="variantLabelRows.length>0" class="pa-5 my-5" style="box-shadow: 0 0 10px silver;">
                             <label for="">Input Variation Tags</label>
-                            <v-simple-table>
-                                <template v-slot:default>
-                                <thead>
-                                    <tr>
-                                        <th class="text-left">
-                                            Label
-                                        </th>
-                                        <th class="text-left">
-                                            Label Values
-                                        </th>
-                                        <th class="text-left"></th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr
-                                    v-for="(variantLabelRow, variantLabelRowK) in variantLabelRows"
-                                    :key="variantLabelRowK"
-                                    >
-                                        <td>{{ variantLabelRow.label }}</td>
-                                        <td>
-                                            <v-combobox
-                                                v-model="variantLabelRow.tags"
-                                                :search-input.sync="variantLabelRow.tagSearch"
-                                                hide-selected
-                                                label="Add Labels"
-                                                multiple
-                                                persistent-hint
-                                                small-chips
+                            <div class="table-responsive" style="overflow-x:auto;">
+                                <v-simple-table>
+                                    <template v-slot:default>
+                                        <thead>
+                                            <tr>
+                                                <th class="text-left">
+                                                    Label
+                                                </th>
+                                                <th class="text-left">
+                                                    Label Values
+                                                </th>
+                                                <th class="text-left"></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr
+                                            v-for="(variantLabelRow, variantLabelRowK) in variantLabelRows"
+                                            :key="variantLabelRowK"
                                             >
-                                            <template v-slot:no-data>
-                                                <v-list-item v-if="variantLabelRow.tagSearch">
-                                                    <v-list-item-content>
-                                                        <v-list-item-title>
-                                                            "<strong>{{ variantLabelRow.tagSearch }}</strong>". Press <kbd>enter</kbd> to create a new one
-                                                        </v-list-item-title>
-                                                    </v-list-item-content>
-                                                </v-list-item>
-                                            </template>
-                                            </v-combobox>
-                                        </td>
-                                        <td>
-                                            <v-btn color="error" fab x-small dark @click="deleteLabelRow(variantLabelRowK)">
-                                                <v-icon>mdi-delete-outline</v-icon>
-                                            </v-btn>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                                </template>
-                            </v-simple-table>
+                                                <td>{{ variantLabelRow.label }}</td>
+                                                <td>
+                                                    <v-combobox
+                                                        v-model="variantLabelRow.tags"
+                                                        :search-input.sync="variantLabelRow.tagSearch"
+                                                        hide-selected
+                                                        label="Add Labels"
+                                                        multiple
+                                                        persistent-hint
+                                                        small-chips
+                                                    >
+                                                        <template v-slot:no-data>
+                                                            <v-list-item v-if="variantLabelRow.tagSearch">
+                                                                <v-list-item-content>
+                                                                    <v-list-item-title>
+                                                                        "<strong>{{ variantLabelRow.tagSearch }}</strong>". Press <kbd>enter</kbd> to create a new one
+                                                                    </v-list-item-title>
+                                                                </v-list-item-content>
+                                                            </v-list-item>
+                                                        </template>
+                                                    </v-combobox>
+                                                </td>
+                                                <td>
+                                                    <v-btn color="error" fab x-small dark @click="deleteLabelRow(variantLabelRowK)">
+                                                        <v-icon>mdi-delete-outline</v-icon>
+                                                    </v-btn>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </template>
+                                </v-simple-table>
+                            </div>
                             <v-btn @click="generateVariations" block elevation="1">Generate Variantions</v-btn>
                         </v-col>
                         <v-col cols="12" sm="12" v-if="variants.length>0" class="pa-5 my-5" style="box-shadow: 0 0 10px silver;">
                             <label for="">Variations Details</label>
-                            <v-simple-table>
-                                <template v-slot:default>
+                            <div class="table-responsive" style="overflow-x:auto;">
+                                <v-simple-table>
+                                    <template v-slot:default>
                                     <thead>
                                         <tr>
                                             <th class="text-left">
@@ -201,7 +204,12 @@
                                                 ></v-text-field>
                                             </td>
                                             <td>
-                                                <v-file-input @change="uploadImageVariant($event, variantsK)" ></v-file-input>
+                                                <v-file-input
+    multiple
+    accept="image/*"
+    label="Upload Variant Images"
+    @change="uploadImageVariant($event, variantsK)"
+></v-file-input>
                                                 <div v-for="(image, imagek) in variant.images" :key="imagek" >
                                                     <v-img :lazy-src="image" max-height="50" max-width="50" :src="image"></v-img>
                                                     <a class="ml-2" :href="image" target="_blank">View File</a>
@@ -229,6 +237,7 @@
                                     </tbody>
                                 </template>
                             </v-simple-table>
+                            </div>
                         </v-col>
                         <v-col cols="12" cm="12" class="pb-0">
                             <v-file-input accept="image/*" v-model="form.image" :error-messages="errors.image"
@@ -246,15 +255,21 @@
                                 :label="`Published`"
                             ></v-checkbox>
                         </v-col>
-                        <v-col cols="3" sm="3" class="pb-0">
+                        <v-col cols="12" sm="4" class="pb-0">
+                            <v-checkbox
+                                v-model="form.is_active"
+                                :label="`Published`"
+                            ></v-checkbox>
+                        </v-col>
+                        <v-col cols="12" sm="4" class="pb-0">
                             <v-checkbox
                                 v-model="form.is_featured"
                                 :label="`Featured`"
                             ></v-checkbox>
                         </v-col>
-                        <v-col cols="3" sm="3" class="pb-0">
+                        <v-col cols="12" sm="4" class="pb-0">
                             <v-checkbox
-                                v-model="form.is_featured"
+                                v-model="form.is_discounted"
                                 :label="`Discounted`"
                             ></v-checkbox>
                         </v-col>
@@ -287,9 +302,6 @@ export default {
     async mounted() {
         const categories = await otherrequestservice.get('categories-parents').then(e=>e.data.data)
         this.categories = categories
-        this.otherProducts = await  otherrequestservice.get('products').then(e=>e.data.data)
-        this.productNames = this.otherProducts.map(product => product.product_name);
-        this.preserveSelectedProducts();
 
         if (this.$route.params.id) {
             var res = await brandservice.get(this.form.id)
@@ -357,6 +369,13 @@ export default {
                 disabled: false,
                 exact: true,
             })
+        }
+
+        const productsResponse = await otherrequestservice.get('products?perpage=100')
+        if (productsResponse.data && productsResponse.data.data) {
+            this.otherProducts = productsResponse.data.data
+            this.productNames = this.otherProducts.map(product => product.product_name)
+            this.preserveSelectedProducts()
         }
     },
     methods: {
@@ -552,13 +571,32 @@ export default {
                 })
             }
         },
-        async uploadImageVariant(event, key){
-            if(event){
-                var formData = new FormData();
-                formData.append('file', event)
-                const data = await otherrequestservice.post('custom/upload-image', formData).then(e=>e.data)
-                this.variants[key].images.push(data.url)
+        async uploadImageVariant(files, key) {
+            if (!files || files.length === 0) {
+                return
             }
+
+            const selectedFiles = Array.isArray(files) ? files.slice() : Array.from(files)
+            const uploadedImages = []
+
+            for (const file of selectedFiles) {
+                const formData = new FormData()
+                formData.append('file', file)
+
+                try {
+                    const data = await otherrequestservice
+                        .post('custom/upload-image', formData)
+                        .then(e => e.data)
+
+                    if (data.url) {
+                        uploadedImages.push(data.url)
+                    }
+                } catch (error) {
+                    console.error('Variant image upload failed:', error)
+                }
+            }
+
+            this.variants[key].images.push(...uploadedImages)
         },
         async uploadImageTagValue(event, firstKey, secondKey){
             if(event){

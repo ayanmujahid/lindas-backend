@@ -1,5 +1,16 @@
 <template>
-    <v-navigation-drawer class="bg-ndark" height="auto" :mini-variant="mini">
+    <v-navigation-drawer
+        app
+        fixed
+        class="bg-ndark"
+        v-model="drawer"
+        :temporary="$vuetify.breakpoint.smAndDown"
+        :mini-variant="!$vuetify.breakpoint.smAndDown && mini"
+        :width="260"
+        :mini-variant-width="72"
+        enable-resize-watcher
+        height="auto"
+    >
         <v-list dense nav>
             <v-list-item dark v-if="!mini" class="px-2">
                 <v-list-item-avatar>
@@ -55,7 +66,7 @@ export default {
             // { title: 'Menus', icon: 'mdi-menu', link: 'auth.menus.listing' },
             { title: 'Coupons', icon: 'mdi-tag', link: 'auth.coupons.listing' },
             { title: 'Reviews', icon: 'mdi-star', link: 'auth.reviews.listing' },
-            { title: 'Setting', icon: 'mdi-cog', link: 'auth.settings' },
+            // { title: 'Setting', icon: 'mdi-cog', link: 'auth.settings' },
         ],
         drawer: false,
     }),
@@ -66,11 +77,15 @@ export default {
         } else {
             this.isNightMode = false
         }
-    },
-    props: {
-
+        this.drawer = !this.$vuetify.breakpoint.smAndDown;
     },
     watch: {
+        '$vuetify.breakpoint.smAndDown'(value) {
+            this.drawer = !value;
+            if (value) {
+                this.mini = false;
+            }
+        },
         drawerState() {
             if (this.drawerState === true) {
                 this.drawer = this.drawerState
@@ -79,6 +94,9 @@ export default {
                 }, 100)
             }
         }
+    },
+    props: {
+
     },
     methods: {
         async toggleDarkTheme() {

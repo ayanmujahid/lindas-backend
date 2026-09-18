@@ -12,12 +12,13 @@
     gap: 10px;
     background: #f6f7f9;
     min-height: 100vh;
+    flex-wrap: wrap;
 }
 .theme--light.v-navigation-drawer {
-    background-color: #345135 !important;
+    background-color: #000 !important;
 }
 .theme--dark.v-app-bar.v-toolbar.v-sheet {
-    background-color: #345135 !important;
+    background-color: #000 !important;
 }
 .theme--dark.v-footer > div {
     background-color: #343140 !important;
@@ -35,6 +36,21 @@
 }
 .d-show-onsmall{
     display: none !important;
+}
+@media (max-width: 1263px) {
+    .d-show-onsmall {
+        display: block !important;
+    }
+}
+@media (max-width: 960px) {
+    .main-display-layout {
+        flex-direction: column;
+    }
+    .main-display-layout > .v-container {
+        width: 100%;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
 }
 @media (min-width: 386px) and (max-width: 1263px) {
     .d-show-onsmall {

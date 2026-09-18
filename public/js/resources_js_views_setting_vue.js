@@ -1,4 +1,4 @@
-(self["webpackChunk"] = self["webpackChunk"] || []).push([["resources_js_views_Setting_vue"],{
+(self["webpackChunklinda_backend"] = self["webpackChunklinda_backend"] || []).push([["resources_js_views_Setting_vue"],{
 
 /***/ "./node_modules/@ckeditor/ckeditor5-build-classic/build/ckeditor.js":
 /*!**************************************************************************!*\
@@ -15,10 +15,10 @@
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/views/Setting.vue?vue&type=script&lang=js&":
-/*!*********************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/views/Setting.vue?vue&type=script&lang=js& ***!
-  \*********************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/views/Setting.vue?vue&type=script&lang=js":
+/*!********************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/views/Setting.vue?vue&type=script&lang=js ***!
+  \********************************************************************************************************************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -26,280 +26,16 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "./node_modules/@babel/runtime/regenerator/index.js");
-/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _services_auth_default__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @services/auth/default */ "./resources/js/services/auth/default.js");
-/* harmony import */ var _services_auth_otherrequests__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @services/auth/otherrequests */ "./resources/js/services/auth/otherrequests.js");
-/* harmony import */ var _ckeditor_ckeditor5_build_classic__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ckeditor/ckeditor5-build-classic */ "./node_modules/@ckeditor/ckeditor5-build-classic/build/ckeditor.js");
-/* harmony import */ var _ckeditor_ckeditor5_build_classic__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_ckeditor_ckeditor5_build_classic__WEBPACK_IMPORTED_MODULE_3__);
+/* harmony import */ var _services_auth_default__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @services/auth/default */ "./resources/js/services/auth/default.js");
+/* harmony import */ var _services_auth_otherrequests__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @services/auth/otherrequests */ "./resources/js/services/auth/otherrequests.js");
+/* harmony import */ var _ckeditor_ckeditor5_build_classic__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @ckeditor/ckeditor5-build-classic */ "./node_modules/@ckeditor/ckeditor5-build-classic/build/ckeditor.js");
+/* harmony import */ var _ckeditor_ckeditor5_build_classic__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_ckeditor_ckeditor5_build_classic__WEBPACK_IMPORTED_MODULE_2__);
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 
-
-function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
-
-function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
-
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-
-var brandservice = new _services_auth_default__WEBPACK_IMPORTED_MODULE_1__["default"]('settings');
+var brandservice = new _services_auth_default__WEBPACK_IMPORTED_MODULE_0__["default"]('settings');
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ({
@@ -307,58 +43,48 @@ var brandservice = new _services_auth_default__WEBPACK_IMPORTED_MODULE_1__["defa
   watch: {},
   mounted: function mounted() {
     var _this = this;
-
-    return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default().mark(function _callee() {
+    return _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
       var res;
-      return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default().wrap(function _callee$(_context) {
-        while (1) {
-          switch (_context.prev = _context.next) {
-            case 0:
-              _context.next = 2;
-              return brandservice.getlist();
-
-            case 2:
-              res = _context.sent;
-
-              if (res.status) {
-                if (res.setting.website_details) {
-                  _this.form = res.setting.website_details ? JSON.parse(res.setting.website_details) : []; // {
-                  //     contact: (res.website_details.contact ? res.website_details.contact : ''),
-                  //     email: (res.website_details.email ? res.website_details.email : ''),
-                  //     description: (res.website_details.description ? res.website_details.description : ''),
-                  //     instagram: (res.website_details.instagram ? res.website_details.instagram : ''),
-                  //     linkedin: (res.website_details.linkedin ? res.website_details.linkedin : ''),
-                  //     twitter: (res.website_details.twitter ? res.website_details.twitter : ''),
-                  //     youtube: (res.website_details.youtube ? res.website_details.youtube : ''),           
-                  // }
-                }
-
-                if (res.setting.slider_items) {
-                  _this.slideritems = res.setting.slider_items ? JSON.parse(res.setting.slider_items) : [];
-                }
-
-                if (res.setting.horizontal_items) {
-                  _this.horizontalitems = res.setting.horizontal_items ? JSON.parse(res.setting.horizontal_items) : [];
-                }
-
-                if (res.setting.mid_items) {
-                  _this.miditems = res.setting.mid_items ? JSON.parse(res.setting.mid_items) : [];
-                }
+      return _regenerator().w(function (_context) {
+        while (1) switch (_context.n) {
+          case 0:
+            _context.n = 1;
+            return brandservice.getlist();
+          case 1:
+            res = _context.v;
+            if (res.status) {
+              if (res.setting.website_details) {
+                _this.form = res.setting.website_details ? JSON.parse(res.setting.website_details) : [];
+                // {
+                //     contact: (res.website_details.contact ? res.website_details.contact : ''),
+                //     email: (res.website_details.email ? res.website_details.email : ''),
+                //     description: (res.website_details.description ? res.website_details.description : ''),
+                //     instagram: (res.website_details.instagram ? res.website_details.instagram : ''),
+                //     linkedin: (res.website_details.linkedin ? res.website_details.linkedin : ''),
+                //     twitter: (res.website_details.twitter ? res.website_details.twitter : ''),
+                //     youtube: (res.website_details.youtube ? res.website_details.youtube : ''),           
+                // }
               }
-
-              _this.bread.push({
-                text: "Add",
-                to: {
-                  name: "auth.setting.add"
-                },
-                disabled: false,
-                exact: true
-              });
-
-            case 5:
-            case "end":
-              return _context.stop();
-          }
+              if (res.setting.slider_items) {
+                _this.slideritems = res.setting.slider_items ? JSON.parse(res.setting.slider_items) : [];
+              }
+              if (res.setting.horizontal_items) {
+                _this.horizontalitems = res.setting.horizontal_items ? JSON.parse(res.setting.horizontal_items) : [];
+              }
+              if (res.setting.mid_items) {
+                _this.miditems = res.setting.mid_items ? JSON.parse(res.setting.mid_items) : [];
+              }
+            }
+            _this.bread.push({
+              text: "Add",
+              to: {
+                name: "auth.setting.add"
+              },
+              disabled: false,
+              exact: true
+            });
+          case 2:
+            return _context.a(2);
         }
       }, _callee);
     }))();
@@ -381,33 +107,26 @@ var brandservice = new _services_auth_default__WEBPACK_IMPORTED_MODULE_1__["defa
     },
     uploadFile: function uploadFile(ev, index) {
       var _this2 = this;
-
-      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default().mark(function _callee2() {
+      return _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2() {
         var formData, data;
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default().wrap(function _callee2$(_context2) {
-          while (1) {
-            switch (_context2.prev = _context2.next) {
-              case 0:
-                if (!ev) {
-                  _context2.next = 7;
-                  break;
-                }
-
-                formData = new FormData();
-                formData.append('file', ev);
-                _context2.next = 5;
-                return _services_auth_otherrequests__WEBPACK_IMPORTED_MODULE_2__["default"].post('custom/upload-home-images', formData).then(function (e) {
-                  return e.data;
-                });
-
-              case 5:
-                data = _context2.sent;
-                _this2.slideritems[index].homeimageurl = data.url;
-
-              case 7:
-              case "end":
-                return _context2.stop();
-            }
+        return _regenerator().w(function (_context2) {
+          while (1) switch (_context2.n) {
+            case 0:
+              if (!ev) {
+                _context2.n = 2;
+                break;
+              }
+              formData = new FormData();
+              formData.append('file', ev);
+              _context2.n = 1;
+              return _services_auth_otherrequests__WEBPACK_IMPORTED_MODULE_1__["default"].post('custom/upload-home-images', formData).then(function (e) {
+                return e.data;
+              });
+            case 1:
+              data = _context2.v;
+              _this2.slideritems[index].homeimageurl = data.url;
+            case 2:
+              return _context2.a(2);
           }
         }, _callee2);
       }))();
@@ -426,33 +145,26 @@ var brandservice = new _services_auth_default__WEBPACK_IMPORTED_MODULE_1__["defa
     },
     horizontalitems_uploadFile: function horizontalitems_uploadFile(ev, index) {
       var _this3 = this;
-
-      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default().mark(function _callee3() {
+      return _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3() {
         var formData, data;
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default().wrap(function _callee3$(_context3) {
-          while (1) {
-            switch (_context3.prev = _context3.next) {
-              case 0:
-                if (!ev) {
-                  _context3.next = 7;
-                  break;
-                }
-
-                formData = new FormData();
-                formData.append('file', ev);
-                _context3.next = 5;
-                return _services_auth_otherrequests__WEBPACK_IMPORTED_MODULE_2__["default"].post('custom/upload-home-images', formData).then(function (e) {
-                  return e.data;
-                });
-
-              case 5:
-                data = _context3.sent;
-                _this3.horizontalitems[index].homeimageurl = data.url;
-
-              case 7:
-              case "end":
-                return _context3.stop();
-            }
+        return _regenerator().w(function (_context3) {
+          while (1) switch (_context3.n) {
+            case 0:
+              if (!ev) {
+                _context3.n = 2;
+                break;
+              }
+              formData = new FormData();
+              formData.append('file', ev);
+              _context3.n = 1;
+              return _services_auth_otherrequests__WEBPACK_IMPORTED_MODULE_1__["default"].post('custom/upload-home-images', formData).then(function (e) {
+                return e.data;
+              });
+            case 1:
+              data = _context3.v;
+              _this3.horizontalitems[index].homeimageurl = data.url;
+            case 2:
+              return _context3.a(2);
           }
         }, _callee3);
       }))();
@@ -471,88 +183,73 @@ var brandservice = new _services_auth_default__WEBPACK_IMPORTED_MODULE_1__["defa
     },
     miditems_uploadFile: function miditems_uploadFile(ev, index) {
       var _this4 = this;
-
-      return _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default().mark(function _callee4() {
+      return _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4() {
         var formData, data;
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default().wrap(function _callee4$(_context4) {
-          while (1) {
-            switch (_context4.prev = _context4.next) {
-              case 0:
-                if (!ev) {
-                  _context4.next = 7;
-                  break;
-                }
-
-                formData = new FormData();
-                formData.append('file', ev);
-                _context4.next = 5;
-                return _services_auth_otherrequests__WEBPACK_IMPORTED_MODULE_2__["default"].post('custom/upload-home-images', formData).then(function (e) {
-                  return e.data;
-                });
-
-              case 5:
-                data = _context4.sent;
-                _this4.miditems[index].homeimageurl = data.url;
-
-              case 7:
-              case "end":
-                return _context4.stop();
-            }
+        return _regenerator().w(function (_context4) {
+          while (1) switch (_context4.n) {
+            case 0:
+              if (!ev) {
+                _context4.n = 2;
+                break;
+              }
+              formData = new FormData();
+              formData.append('file', ev);
+              _context4.n = 1;
+              return _services_auth_otherrequests__WEBPACK_IMPORTED_MODULE_1__["default"].post('custom/upload-home-images', formData).then(function (e) {
+                return e.data;
+              });
+            case 1:
+              data = _context4.v;
+              _this4.miditems[index].homeimageurl = data.url;
+            case 2:
+              return _context4.a(2);
           }
         }, _callee4);
       }))();
     },
     addSetting: function () {
-      var _addSetting = _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default().mark(function _callee5() {
+      var _addSetting = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee5() {
         var formdata, res;
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default().wrap(function _callee5$(_context5) {
-          while (1) {
-            switch (_context5.prev = _context5.next) {
-              case 0:
-                this.resetError();
+        return _regenerator().w(function (_context5) {
+          while (1) switch (_context5.n) {
+            case 0:
+              this.resetError();
+              if (!this.$refs.form.validate()) {
+                _context5.n = 2;
+                break;
+              }
+              this.btnloading = true;
+              formdata = new FormData();
+              formdata.append("slider_items", JSON.stringify(this.slideritems));
+              formdata.append("horizontal_items", JSON.stringify(this.horizontalitems));
+              formdata.append("mid_items", JSON.stringify(this.miditems));
+              formdata.append("website_details", JSON.stringify(this.form));
+              this.btnloading = false;
+              _context5.n = 1;
+              return brandservice.create(formdata);
+            case 1:
+              res = _context5.v;
+              if (!res.status) {
+                // if (res.setting.subscription_heading1) {
+                //     this.errors.homeimageurl = res.data.subscription_heading1
+                // }
+              } else {
+                // Clear any errors or reset component state
+                // this.errors = {
+                //     subscription_heading1: ''
+                // };
 
-                if (!this.$refs.form.validate()) {
-                  _context5.next = 13;
-                  break;
-                }
-
-                this.btnloading = true;
-                formdata = new FormData();
-                formdata.append("slider_items", JSON.stringify(this.slideritems));
-                formdata.append("horizontal_items", JSON.stringify(this.horizontalitems));
-                formdata.append("mid_items", JSON.stringify(this.miditems));
-                formdata.append("website_details", JSON.stringify(this.form));
-                this.btnloading = false;
-                _context5.next = 11;
-                return brandservice.create(formdata);
-
-              case 11:
-                res = _context5.sent;
-
-                if (!res.status) {// if (res.setting.subscription_heading1) {
-                  //     this.errors.homeimageurl = res.data.subscription_heading1
-                  // }
-                } else {
-                  // Clear any errors or reset component state
-                  // this.errors = {
-                  //     subscription_heading1: ''
-                  // };
-                  // Navigate to the desired route
-                  this.$router.go();
-                }
-
-              case 13:
-              case "end":
-                return _context5.stop();
-            }
+                // Navigate to the desired route
+                this.$router.go();
+              }
+            case 2:
+              return _context5.a(2);
           }
         }, _callee5, this);
       }));
-
       function addSetting() {
         return _addSetting.apply(this, arguments);
       }
-
       return addSetting;
     }()
   },
@@ -584,7 +281,7 @@ var brandservice = new _services_auth_default__WEBPACK_IMPORTED_MODULE_1__["defa
       initialCategory: 0,
       settingclass: [],
       coupons: [],
-      editor: (_ckeditor_ckeditor5_build_classic__WEBPACK_IMPORTED_MODULE_3___default()),
+      editor: (_ckeditor_ckeditor5_build_classic__WEBPACK_IMPORTED_MODULE_2___default()),
       form: {
         contact: '',
         email: '',
@@ -631,6 +328,514 @@ var brandservice = new _services_auth_default__WEBPACK_IMPORTED_MODULE_1__["defa
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/loaders/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/views/Setting.vue?vue&type=template&id=13d8fa81":
+/*!*******************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/loaders/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/views/Setting.vue?vue&type=template&id=13d8fa81 ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* binding */ render),
+/* harmony export */   "staticRenderFns": () => (/* binding */ staticRenderFns)
+/* harmony export */ });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("div", [_c("v-row", {
+    staticClass: "pa-10 rounded",
+    attrs: {
+      "no-gutters": ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "12"
+    }
+  }, [_c("v-form", {
+    ref: "form",
+    attrs: {
+      "lazy-validation": ""
+    },
+    model: {
+      value: _vm.loading,
+      callback: function callback($$v) {
+        _vm.loading = $$v;
+      },
+      expression: "loading"
+    }
+  }, [_c("v-card", {
+    staticClass: "pa-10 ma-2"
+  }, [_c("v-card-title", [_vm._v("Home Page Setting")]), _vm._v(" "), _c("v-card", {
+    staticClass: "pa-10 ma-2"
+  }, [_c("v-card-title", [_vm._v("Right Nav")]), _vm._v(" "), _c("v-card-text", [_vm._l(_vm.slideritems, function (slideritem, slideritemK) {
+    return _c("v-row", {
+      key: slideritemK
+    }, [_c("v-col", {
+      staticClass: "pa-2 ma-2",
+      staticStyle: {
+        border: "1px solid #ccc",
+        "box-shadow": "0px 2px 4px rgba(0, 0, 0, 0.1)"
+      },
+      attrs: {
+        cols: "12"
+      }
+    }, [_c("v-col", {
+      staticClass: "pb-0",
+      attrs: {
+        cols: "12",
+        sm: "12"
+      }
+    }, [_c("v-text-field", {
+      attrs: {
+        label: "Link"
+      },
+      model: {
+        value: slideritem.link,
+        callback: function callback($$v) {
+          _vm.$set(slideritem, "link", $$v);
+        },
+        expression: "slideritem.link"
+      }
+    })], 1), _vm._v(" "), _c("v-col", {
+      staticClass: "pb-0",
+      attrs: {
+        cols: "12",
+        sm: "12"
+      }
+    }, [_c("v-text-field", {
+      attrs: {
+        label: "Text"
+      },
+      model: {
+        value: slideritem.text,
+        callback: function callback($$v) {
+          _vm.$set(slideritem, "text", $$v);
+        },
+        expression: "slideritem.text"
+      }
+    })], 1), _vm._v(" "), _c("v-col", {
+      staticClass: "pb-0 ma-2",
+      attrs: {
+        cols: "12",
+        sm: "12"
+      }
+    }, [_c("v-file-input", {
+      attrs: {
+        accept: "image/png, image/jpeg, image/bmp"
+      },
+      on: {
+        change: function change($event) {
+          return _vm.uploadFile($event, slideritemK);
+        }
+      }
+    }), _vm._v(" "), _c("v-img", {
+      attrs: {
+        "lazy-src": slideritem.homeimageurl,
+        "max-height": "100",
+        "max-width": "150",
+        contain: "",
+        src: slideritem.homeimageurl
+      }
+    })], 1), _vm._v(" "), _c("v-card", {
+      staticClass: "d-flex justify-end mb-6",
+      attrs: {
+        flat: "",
+        tile: ""
+      }
+    }, [_c("v-btn", {
+      attrs: {
+        color: "error ",
+        fab: "",
+        "x-small": "",
+        dark: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.deleteSliderItem(_vm.menuitemK);
+        }
+      }
+    }, [_c("v-icon", [_vm._v("mdi-delete-outline")])], 1)], 1)], 1)], 1);
+  }), _vm._v(" "), _c("v-col", {
+    staticClass: "pb-0",
+    attrs: {
+      cols: "12",
+      sm: "12"
+    }
+  }, [_c("v-btn", {
+    staticClass: "float-end",
+    attrs: {
+      color: "info",
+      elevation: "1"
+    },
+    on: {
+      click: _vm.addSliderItem
+    }
+  }, [_vm._v("Add Tier")])], 1)], 2)], 1), _vm._v(" "), _c("v-card", {
+    staticClass: "pa-10 ma-2"
+  }, [_c("v-card-title", [_vm._v("Horizontal Nav")]), _vm._v(" "), _c("v-card-text", [_vm._l(_vm.horizontalitems, function (slideritem, slideritemK) {
+    return _c("v-row", {
+      key: slideritemK
+    }, [_c("v-col", {
+      staticClass: "pa-2 ma-2",
+      staticStyle: {
+        border: "1px solid #ccc",
+        "box-shadow": "0px 2px 4px rgba(0, 0, 0, 0.1)"
+      },
+      attrs: {
+        cols: "12"
+      }
+    }, [_c("v-col", {
+      staticClass: "pb-0",
+      attrs: {
+        cols: "12",
+        sm: "12"
+      }
+    }, [_c("v-text-field", {
+      attrs: {
+        label: "Link"
+      },
+      model: {
+        value: slideritem.link,
+        callback: function callback($$v) {
+          _vm.$set(slideritem, "link", $$v);
+        },
+        expression: "slideritem.link"
+      }
+    })], 1), _vm._v(" "), _c("v-col", {
+      staticClass: "pb-0",
+      attrs: {
+        cols: "12",
+        sm: "12"
+      }
+    }, [_c("v-text-field", {
+      attrs: {
+        label: "Text"
+      },
+      model: {
+        value: slideritem.text,
+        callback: function callback($$v) {
+          _vm.$set(slideritem, "text", $$v);
+        },
+        expression: "slideritem.text"
+      }
+    })], 1), _vm._v(" "), _c("v-col", {
+      staticClass: "pb-0 ma-2",
+      attrs: {
+        cols: "12",
+        sm: "12"
+      }
+    }, [_c("v-file-input", {
+      attrs: {
+        accept: "image/png, image/jpeg, image/bmp"
+      },
+      on: {
+        change: function change($event) {
+          return _vm.horizontalitems_uploadFile($event, slideritemK);
+        }
+      }
+    }), _vm._v(" "), _c("v-img", {
+      attrs: {
+        "lazy-src": slideritem.homeimageurl,
+        "max-height": "100",
+        "max-width": "150",
+        contain: "",
+        src: slideritem.homeimageurl
+      }
+    })], 1), _vm._v(" "), _c("v-card", {
+      staticClass: "d-flex justify-end mb-6",
+      attrs: {
+        flat: "",
+        tile: ""
+      }
+    }, [_c("v-btn", {
+      attrs: {
+        color: "error ",
+        fab: "",
+        "x-small": "",
+        dark: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.deleteHorizontalItem(_vm.menuitemK);
+        }
+      }
+    }, [_c("v-icon", [_vm._v("mdi-delete-outline")])], 1)], 1)], 1)], 1);
+  }), _vm._v(" "), _c("v-col", {
+    staticClass: "pb-0",
+    attrs: {
+      cols: "12",
+      sm: "12"
+    }
+  }, [_c("v-btn", {
+    staticClass: "float-end",
+    attrs: {
+      color: "info",
+      elevation: "1"
+    },
+    on: {
+      click: _vm.addHorizontalItem
+    }
+  }, [_vm._v("Add Tier")])], 1)], 2)], 1), _vm._v(" "), _c("v-card", {
+    staticClass: "pa-10 ma-2"
+  }, [_c("v-card-title", [_vm._v("Mid Nav")]), _vm._v(" "), _c("v-card-text", [_vm._l(_vm.miditems, function (slideritem, slideritemK) {
+    return _c("v-row", {
+      key: slideritemK
+    }, [_c("v-col", {
+      staticClass: "pa-2 ma-2",
+      staticStyle: {
+        border: "1px solid #ccc",
+        "box-shadow": "0px 2px 4px rgba(0, 0, 0, 0.1)"
+      },
+      attrs: {
+        cols: "12"
+      }
+    }, [_c("v-col", {
+      staticClass: "pb-0",
+      attrs: {
+        cols: "12",
+        sm: "12"
+      }
+    }, [_c("v-text-field", {
+      attrs: {
+        label: "Link"
+      },
+      model: {
+        value: slideritem.link,
+        callback: function callback($$v) {
+          _vm.$set(slideritem, "link", $$v);
+        },
+        expression: "slideritem.link"
+      }
+    })], 1), _vm._v(" "), _c("v-col", {
+      staticClass: "pb-0",
+      attrs: {
+        cols: "12",
+        sm: "12"
+      }
+    }, [_c("v-text-field", {
+      attrs: {
+        label: "Text"
+      },
+      model: {
+        value: slideritem.text,
+        callback: function callback($$v) {
+          _vm.$set(slideritem, "text", $$v);
+        },
+        expression: "slideritem.text"
+      }
+    })], 1), _vm._v(" "), _c("v-col", {
+      staticClass: "pb-0 ma-2",
+      attrs: {
+        cols: "12",
+        sm: "12"
+      }
+    }, [_c("v-file-input", {
+      attrs: {
+        accept: "image/png, image/jpeg, image/bmp"
+      },
+      on: {
+        change: function change($event) {
+          return _vm.miditems_uploadFile($event, slideritemK);
+        }
+      }
+    }), _vm._v(" "), _c("v-img", {
+      attrs: {
+        "lazy-src": slideritem.homeimageurl,
+        "max-height": "100",
+        "max-width": "150",
+        contain: "",
+        src: slideritem.homeimageurl
+      }
+    })], 1), _vm._v(" "), _c("v-card", {
+      staticClass: "d-flex justify-end mb-6",
+      attrs: {
+        flat: "",
+        tile: ""
+      }
+    }, [_c("v-btn", {
+      attrs: {
+        color: "error ",
+        fab: "",
+        "x-small": "",
+        dark: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.deleteMidItem(_vm.menuitemK);
+        }
+      }
+    }, [_c("v-icon", [_vm._v("mdi-delete-outline")])], 1)], 1)], 1)], 1);
+  }), _vm._v(" "), _c("v-col", {
+    staticClass: "pb-0",
+    attrs: {
+      cols: "12",
+      sm: "12"
+    }
+  }, [_c("v-btn", {
+    staticClass: "float-end",
+    attrs: {
+      color: "info",
+      elevation: "1"
+    },
+    on: {
+      click: _vm.addMidItem
+    }
+  }, [_vm._v("Add Tier")])], 1)], 2)], 1)], 1), _vm._v(" "), _c("v-card", {
+    staticClass: "pa-2 ma-2"
+  }, [_c("v-card-title", [_vm._v("Details")]), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
+    staticClass: "pb-0",
+    attrs: {
+      cols: "12",
+      sm: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      "error-messages": _vm.errors.contact,
+      label: "Contact"
+    },
+    model: {
+      value: _vm.form.contact,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "contact", $$v);
+      },
+      expression: "form.contact"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "pb-0",
+    attrs: {
+      cols: "12",
+      sm: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      "error-messages": _vm.errors.email,
+      label: "Email"
+    },
+    model: {
+      value: _vm.form.email,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "email", $$v);
+      },
+      expression: "form.email"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "pb-0",
+    attrs: {
+      cols: "12",
+      sm: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      "error-messages": _vm.errors.description,
+      label: "Small Description"
+    },
+    model: {
+      value: _vm.form.description,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "description", $$v);
+      },
+      expression: "form.description"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "pb-0",
+    attrs: {
+      cols: "12",
+      sm: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      "error-messages": _vm.errors.instagram,
+      label: "Instagram"
+    },
+    model: {
+      value: _vm.form.instagram,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "instagram", $$v);
+      },
+      expression: "form.instagram"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "pb-0",
+    attrs: {
+      cols: "12",
+      sm: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      "error-messages": _vm.errors.linkedin,
+      label: "Linkedin"
+    },
+    model: {
+      value: _vm.form.linkedin,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "linkedin", $$v);
+      },
+      expression: "form.linkedin"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "pb-0",
+    attrs: {
+      cols: "12",
+      sm: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      "error-messages": _vm.errors.twitter,
+      label: "Twitter"
+    },
+    model: {
+      value: _vm.form.twitter,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "twitter", $$v);
+      },
+      expression: "form.twitter"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "pb-0",
+    attrs: {
+      cols: "12",
+      sm: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      "error-messages": _vm.errors.youtube,
+      label: "Youtube"
+    },
+    model: {
+      value: _vm.form.youtube,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "youtube", $$v);
+      },
+      expression: "form.youtube"
+    }
+  })], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
+    staticClass: "mt-2",
+    attrs: {
+      cols: "12",
+      sm: "12"
+    }
+  }, [_c("v-btn", {
+    attrs: {
+      color: "secondary",
+      elevation: "1",
+      large: "",
+      raised: "",
+      loading: _vm.btnloading,
+      disabled: _vm.btnloading
+    },
+    on: {
+      click: _vm.addSetting
+    }
+  }, [_vm._v("Save")])], 1)], 1)], 1)], 1)], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
 /***/ "./resources/js/services/auth/default.js":
 /*!***********************************************!*\
   !*** ./resources/js/services/auth/default.js ***!
@@ -642,31 +847,24 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "./node_modules/@babel/runtime/regenerator/index.js");
-/* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
-
-
-function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
-
-function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
-
-function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
-
-function _defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } }
-
-function _createClass(Constructor, protoProps, staticProps) { if (protoProps) _defineProperties(Constructor.prototype, protoProps); if (staticProps) _defineProperties(Constructor, staticProps); Object.defineProperty(Constructor, "prototype", { writable: false }); return Constructor; }
-
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 var axios = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
-
 var defaultservice = /*#__PURE__*/function () {
   function defaultservice(baseuri) {
     _classCallCheck(this, defaultservice);
-
     // Constructor
     this.baseuri = baseuri;
   }
-
-  _createClass(defaultservice, [{
+  return _createClass(defaultservice, [{
     key: "getlist",
     value: function getlist(params) {
       return axios.get("/api/".concat(this.baseuri).concat(params !== null && params !== void 0 ? params : '')).then(function (response) {
@@ -678,48 +876,39 @@ var defaultservice = /*#__PURE__*/function () {
   }, {
     key: "create",
     value: function () {
-      var _create = _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default().mark(function _callee(formData) {
+      var _create = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee(formData) {
         var res;
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default().wrap(function _callee$(_context) {
-          while (1) {
-            switch (_context.prev = _context.next) {
-              case 0:
-                _context.next = 2;
-                return axios.post('/api/' + this.baseuri, formData).then(function (e) {
-                  return {
-                    status: 1,
-                    data: e.data.data
-                  };
-                })["catch"](function (e) {
-                  return {
-                    status: 0,
-                    data: e.response.data.errors
-                  };
-                });
-
-              case 2:
-                res = _context.sent;
-                return _context.abrupt("return", res);
-
-              case 4:
-              case "end":
-                return _context.stop();
-            }
+        return _regenerator().w(function (_context) {
+          while (1) switch (_context.n) {
+            case 0:
+              _context.n = 1;
+              return axios.post('/api/' + this.baseuri, formData).then(function (e) {
+                return {
+                  status: 1,
+                  data: e.data.data
+                };
+              })["catch"](function (e) {
+                return {
+                  status: 0,
+                  data: e.response.data.errors
+                };
+              });
+            case 1:
+              res = _context.v;
+              return _context.a(2, res);
           }
         }, _callee, this);
       }));
-
       function create(_x) {
         return _create.apply(this, arguments);
       }
-
       return create;
     }()
   }, {
     key: "delete",
     value: function _delete(_ref) {
       var query = _ref.query,
-          id = _ref.id;
+        id = _ref.id;
       return axios["delete"]("/api/".concat(this.baseuri, "/").concat(id));
     }
   }, {
@@ -741,83 +930,62 @@ var defaultservice = /*#__PURE__*/function () {
   }, {
     key: "update",
     value: function () {
-      var _update = _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default().mark(function _callee2(formData, id) {
+      var _update = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2(formData, id) {
         var res;
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default().wrap(function _callee2$(_context2) {
-          while (1) {
-            switch (_context2.prev = _context2.next) {
-              case 0:
-                formData.append('_method', 'put');
-                _context2.next = 3;
-                return axios.post('/api/' + this.baseuri + '/' + id, formData).then(function (e) {
-                  return {
-                    status: 1,
-                    data: e.data.data
-                  };
-                })["catch"](function (e) {
-                  return {
-                    status: 0,
-                    data: e.response.data.errors
-                  };
-                });
-
-              case 3:
-                res = _context2.sent;
-                return _context2.abrupt("return", res);
-
-              case 5:
-              case "end":
-                return _context2.stop();
-            }
+        return _regenerator().w(function (_context2) {
+          while (1) switch (_context2.n) {
+            case 0:
+              formData.append('_method', 'put');
+              _context2.n = 1;
+              return axios.post('/api/' + this.baseuri + '/' + id, formData).then(function (e) {
+                return {
+                  status: 1,
+                  data: e.data.data
+                };
+              })["catch"](function (e) {
+                return {
+                  status: 0,
+                  data: e.response.data.errors
+                };
+              });
+            case 1:
+              res = _context2.v;
+              return _context2.a(2, res);
           }
         }, _callee2, this);
       }));
-
       function update(_x2, _x3) {
         return _update.apply(this, arguments);
       }
-
       return update;
     }()
   }, {
     key: "getQrcode",
     value: function () {
-      var _getQrcode = _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default().mark(function _callee3(params) {
-        return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default().wrap(function _callee3$(_context3) {
-          while (1) {
-            switch (_context3.prev = _context3.next) {
-              case 0:
-                _context3.next = 2;
-                return axios({
-                  url: '/api/' + this.baseuri,
-                  method: 'GET',
-                  responseType: 'text/plain'
-                }).then(function (response) {
-                  return response.data;
-                });
-
-              case 2:
-                return _context3.abrupt("return", _context3.sent);
-
-              case 3:
-              case "end":
-                return _context3.stop();
-            }
+      var _getQrcode = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3(params) {
+        return _regenerator().w(function (_context3) {
+          while (1) switch (_context3.n) {
+            case 0:
+              _context3.n = 1;
+              return axios({
+                url: '/api/' + this.baseuri,
+                method: 'GET',
+                responseType: 'text/plain'
+              }).then(function (response) {
+                return response.data;
+              });
+            case 1:
+              return _context3.a(2, _context3.v);
           }
         }, _callee3, this);
       }));
-
       function getQrcode(_x4) {
         return _getQrcode.apply(this, arguments);
       }
-
       return getQrcode;
     }()
   }]);
-
-  return defaultservice;
 }();
-
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (defaultservice);
 
 /***/ }),
@@ -833,20 +1001,18 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
-
-function _defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } }
-
-function _createClass(Constructor, protoProps, staticProps) { if (protoProps) _defineProperties(Constructor.prototype, protoProps); if (staticProps) _defineProperties(Constructor, staticProps); Object.defineProperty(Constructor, "prototype", { writable: false }); return Constructor; }
-
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 var axios = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
-
 var otherrequestservice = /*#__PURE__*/function () {
   function otherrequestservice() {
     _classCallCheck(this, otherrequestservice);
   }
-
-  _createClass(otherrequestservice, [{
+  return _createClass(otherrequestservice, [{
     key: "get",
     value: function get(uri) {
       return axios.get("/api/".concat(uri)).then(function (response) {
@@ -865,10 +1031,7 @@ var otherrequestservice = /*#__PURE__*/function () {
       });
     }
   }]);
-
-  return otherrequestservice;
 }();
-
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (new otherrequestservice());
 
 /***/ }),
@@ -884,8 +1047,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _Setting_vue_vue_type_template_id_13d8fa81___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Setting.vue?vue&type=template&id=13d8fa81& */ "./resources/js/views/Setting.vue?vue&type=template&id=13d8fa81&");
-/* harmony import */ var _Setting_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Setting.vue?vue&type=script&lang=js& */ "./resources/js/views/Setting.vue?vue&type=script&lang=js&");
+/* harmony import */ var _Setting_vue_vue_type_template_id_13d8fa81__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Setting.vue?vue&type=template&id=13d8fa81 */ "./resources/js/views/Setting.vue?vue&type=template&id=13d8fa81");
+/* harmony import */ var _Setting_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Setting.vue?vue&type=script&lang=js */ "./resources/js/views/Setting.vue?vue&type=script&lang=js");
 /* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! !../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 
 
@@ -895,9 +1058,9 @@ __webpack_require__.r(__webpack_exports__);
 /* normalize component */
 ;
 var component = (0,_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
-  _Setting_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _Setting_vue_vue_type_template_id_13d8fa81___WEBPACK_IMPORTED_MODULE_0__.render,
-  _Setting_vue_vue_type_template_id_13d8fa81___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns,
+  _Setting_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Setting_vue_vue_type_template_id_13d8fa81__WEBPACK_IMPORTED_MODULE_0__.render,
+  _Setting_vue_vue_type_template_id_13d8fa81__WEBPACK_IMPORTED_MODULE_0__.staticRenderFns,
   false,
   null,
   null,
@@ -912,10 +1075,10 @@ component.options.__file = "resources/js/views/Setting.vue"
 
 /***/ }),
 
-/***/ "./resources/js/views/Setting.vue?vue&type=script&lang=js&":
-/*!*****************************************************************!*\
-  !*** ./resources/js/views/Setting.vue?vue&type=script&lang=js& ***!
-  \*****************************************************************/
+/***/ "./resources/js/views/Setting.vue?vue&type=script&lang=js":
+/*!****************************************************************!*\
+  !*** ./resources/js/views/Setting.vue?vue&type=script&lang=js ***!
+  \****************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -923,872 +1086,24 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Setting_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Setting.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5[0].rules[0].use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/views/Setting.vue?vue&type=script&lang=js&");
- /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_babel_loader_lib_index_js_clonedRuleSet_5_0_rules_0_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Setting_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Setting_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Setting.vue?vue&type=script&lang=js */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/views/Setting.vue?vue&type=script&lang=js");
+ /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (_node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Setting_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"]); 
 
 /***/ }),
 
-/***/ "./resources/js/views/Setting.vue?vue&type=template&id=13d8fa81&":
-/*!***********************************************************************!*\
-  !*** ./resources/js/views/Setting.vue?vue&type=template&id=13d8fa81& ***!
-  \***********************************************************************/
+/***/ "./resources/js/views/Setting.vue?vue&type=template&id=13d8fa81":
+/*!**********************************************************************!*\
+  !*** ./resources/js/views/Setting.vue?vue&type=template&id=13d8fa81 ***!
+  \**********************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "render": () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Setting_vue_vue_type_template_id_13d8fa81___WEBPACK_IMPORTED_MODULE_0__.render),
-/* harmony export */   "staticRenderFns": () => (/* reexport safe */ _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Setting_vue_vue_type_template_id_13d8fa81___WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
+/* harmony export */   "render": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Setting_vue_vue_type_template_id_13d8fa81__WEBPACK_IMPORTED_MODULE_0__.render),
+/* harmony export */   "staticRenderFns": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Setting_vue_vue_type_template_id_13d8fa81__WEBPACK_IMPORTED_MODULE_0__.staticRenderFns)
 /* harmony export */ });
-/* harmony import */ var _node_modules_vue_loader_lib_loaders_templateLoader_js_vue_loader_options_node_modules_vue_loader_lib_index_js_vue_loader_options_Setting_vue_vue_type_template_id_13d8fa81___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Setting.vue?vue&type=template&id=13d8fa81& */ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/views/Setting.vue?vue&type=template&id=13d8fa81&");
-
-
-/***/ }),
-
-/***/ "./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/views/Setting.vue?vue&type=template&id=13d8fa81&":
-/*!**************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/vue-loader/lib/loaders/templateLoader.js??vue-loader-options!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/views/Setting.vue?vue&type=template&id=13d8fa81& ***!
-  \**************************************************************************************************************************************************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "render": () => (/* binding */ render),
-/* harmony export */   "staticRenderFns": () => (/* binding */ staticRenderFns)
-/* harmony export */ });
-var render = function () {
-  var _vm = this
-  var _h = _vm.$createElement
-  var _c = _vm._self._c || _h
-  return _c(
-    "div",
-    [
-      _c(
-        "v-row",
-        { staticClass: "pa-10 rounded", attrs: { "no-gutters": "" } },
-        [
-          _c(
-            "v-col",
-            { attrs: { cols: "12", sm: "12" } },
-            [
-              _c(
-                "v-form",
-                {
-                  ref: "form",
-                  attrs: { "lazy-validation": "" },
-                  model: {
-                    value: _vm.loading,
-                    callback: function ($$v) {
-                      _vm.loading = $$v
-                    },
-                    expression: "loading",
-                  },
-                },
-                [
-                  _c(
-                    "v-card",
-                    { staticClass: "pa-10 ma-2" },
-                    [
-                      _c("v-card-title", [_vm._v("Home Page Setting")]),
-                      _vm._v(" "),
-                      _c(
-                        "v-card",
-                        { staticClass: "pa-10 ma-2" },
-                        [
-                          _c("v-card-title", [_vm._v("Right Nav")]),
-                          _vm._v(" "),
-                          _c(
-                            "v-card-text",
-                            [
-                              _vm._l(
-                                _vm.slideritems,
-                                function (slideritem, slideritemK) {
-                                  return _c(
-                                    "v-row",
-                                    { key: slideritemK },
-                                    [
-                                      _c(
-                                        "v-col",
-                                        {
-                                          staticClass: "pa-2 ma-2",
-                                          staticStyle: {
-                                            border: "1px solid #ccc",
-                                            "box-shadow":
-                                              "0px 2px 4px rgba(0, 0, 0, 0.1)",
-                                          },
-                                          attrs: { cols: "12" },
-                                        },
-                                        [
-                                          _c(
-                                            "v-col",
-                                            {
-                                              staticClass: "pb-0",
-                                              attrs: { cols: "12", sm: "12" },
-                                            },
-                                            [
-                                              _c("v-text-field", {
-                                                attrs: { label: "Link" },
-                                                model: {
-                                                  value: slideritem.link,
-                                                  callback: function ($$v) {
-                                                    _vm.$set(
-                                                      slideritem,
-                                                      "link",
-                                                      $$v
-                                                    )
-                                                  },
-                                                  expression: "slideritem.link",
-                                                },
-                                              }),
-                                            ],
-                                            1
-                                          ),
-                                          _vm._v(" "),
-                                          _c(
-                                            "v-col",
-                                            {
-                                              staticClass: "pb-0",
-                                              attrs: { cols: "12", sm: "12" },
-                                            },
-                                            [
-                                              _c("v-text-field", {
-                                                attrs: { label: "Text" },
-                                                model: {
-                                                  value: slideritem.text,
-                                                  callback: function ($$v) {
-                                                    _vm.$set(
-                                                      slideritem,
-                                                      "text",
-                                                      $$v
-                                                    )
-                                                  },
-                                                  expression: "slideritem.text",
-                                                },
-                                              }),
-                                            ],
-                                            1
-                                          ),
-                                          _vm._v(" "),
-                                          _c(
-                                            "v-col",
-                                            {
-                                              staticClass: "pb-0 ma-2",
-                                              attrs: { cols: "12", sm: "12" },
-                                            },
-                                            [
-                                              _c("v-file-input", {
-                                                attrs: {
-                                                  accept:
-                                                    "image/png, image/jpeg, image/bmp",
-                                                },
-                                                on: {
-                                                  change: function ($event) {
-                                                    return _vm.uploadFile(
-                                                      $event,
-                                                      slideritemK
-                                                    )
-                                                  },
-                                                },
-                                              }),
-                                              _vm._v(" "),
-                                              _c("v-img", {
-                                                attrs: {
-                                                  "lazy-src":
-                                                    slideritem.homeimageurl,
-                                                  "max-height": "100",
-                                                  "max-width": "150",
-                                                  contain: "",
-                                                  src: slideritem.homeimageurl,
-                                                },
-                                              }),
-                                            ],
-                                            1
-                                          ),
-                                          _vm._v(" "),
-                                          _c(
-                                            "v-card",
-                                            {
-                                              staticClass:
-                                                "d-flex justify-end mb-6",
-                                              attrs: { flat: "", tile: "" },
-                                            },
-                                            [
-                                              _c(
-                                                "v-btn",
-                                                {
-                                                  attrs: {
-                                                    color: "error ",
-                                                    fab: "",
-                                                    "x-small": "",
-                                                    dark: "",
-                                                  },
-                                                  on: {
-                                                    click: function ($event) {
-                                                      return _vm.deleteSliderItem(
-                                                        _vm.menuitemK
-                                                      )
-                                                    },
-                                                  },
-                                                },
-                                                [
-                                                  _c("v-icon", [
-                                                    _vm._v(
-                                                      "mdi-delete-outline"
-                                                    ),
-                                                  ]),
-                                                ],
-                                                1
-                                              ),
-                                            ],
-                                            1
-                                          ),
-                                        ],
-                                        1
-                                      ),
-                                    ],
-                                    1
-                                  )
-                                }
-                              ),
-                              _vm._v(" "),
-                              _c(
-                                "v-col",
-                                {
-                                  staticClass: "pb-0",
-                                  attrs: { cols: "12", sm: "12" },
-                                },
-                                [
-                                  _c(
-                                    "v-btn",
-                                    {
-                                      staticClass: "float-end",
-                                      attrs: { color: "info", elevation: "1" },
-                                      on: { click: _vm.addSliderItem },
-                                    },
-                                    [_vm._v("Add Tier")]
-                                  ),
-                                ],
-                                1
-                              ),
-                            ],
-                            2
-                          ),
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "v-card",
-                        { staticClass: "pa-10 ma-2" },
-                        [
-                          _c("v-card-title", [_vm._v("Horizontal Nav")]),
-                          _vm._v(" "),
-                          _c(
-                            "v-card-text",
-                            [
-                              _vm._l(
-                                _vm.horizontalitems,
-                                function (slideritem, slideritemK) {
-                                  return _c(
-                                    "v-row",
-                                    { key: slideritemK },
-                                    [
-                                      _c(
-                                        "v-col",
-                                        {
-                                          staticClass: "pa-2 ma-2",
-                                          staticStyle: {
-                                            border: "1px solid #ccc",
-                                            "box-shadow":
-                                              "0px 2px 4px rgba(0, 0, 0, 0.1)",
-                                          },
-                                          attrs: { cols: "12" },
-                                        },
-                                        [
-                                          _c(
-                                            "v-col",
-                                            {
-                                              staticClass: "pb-0",
-                                              attrs: { cols: "12", sm: "12" },
-                                            },
-                                            [
-                                              _c("v-text-field", {
-                                                attrs: { label: "Link" },
-                                                model: {
-                                                  value: slideritem.link,
-                                                  callback: function ($$v) {
-                                                    _vm.$set(
-                                                      slideritem,
-                                                      "link",
-                                                      $$v
-                                                    )
-                                                  },
-                                                  expression: "slideritem.link",
-                                                },
-                                              }),
-                                            ],
-                                            1
-                                          ),
-                                          _vm._v(" "),
-                                          _c(
-                                            "v-col",
-                                            {
-                                              staticClass: "pb-0",
-                                              attrs: { cols: "12", sm: "12" },
-                                            },
-                                            [
-                                              _c("v-text-field", {
-                                                attrs: { label: "Text" },
-                                                model: {
-                                                  value: slideritem.text,
-                                                  callback: function ($$v) {
-                                                    _vm.$set(
-                                                      slideritem,
-                                                      "text",
-                                                      $$v
-                                                    )
-                                                  },
-                                                  expression: "slideritem.text",
-                                                },
-                                              }),
-                                            ],
-                                            1
-                                          ),
-                                          _vm._v(" "),
-                                          _c(
-                                            "v-col",
-                                            {
-                                              staticClass: "pb-0 ma-2",
-                                              attrs: { cols: "12", sm: "12" },
-                                            },
-                                            [
-                                              _c("v-file-input", {
-                                                attrs: {
-                                                  accept:
-                                                    "image/png, image/jpeg, image/bmp",
-                                                },
-                                                on: {
-                                                  change: function ($event) {
-                                                    return _vm.horizontalitems_uploadFile(
-                                                      $event,
-                                                      slideritemK
-                                                    )
-                                                  },
-                                                },
-                                              }),
-                                              _vm._v(" "),
-                                              _c("v-img", {
-                                                attrs: {
-                                                  "lazy-src":
-                                                    slideritem.homeimageurl,
-                                                  "max-height": "100",
-                                                  "max-width": "150",
-                                                  contain: "",
-                                                  src: slideritem.homeimageurl,
-                                                },
-                                              }),
-                                            ],
-                                            1
-                                          ),
-                                          _vm._v(" "),
-                                          _c(
-                                            "v-card",
-                                            {
-                                              staticClass:
-                                                "d-flex justify-end mb-6",
-                                              attrs: { flat: "", tile: "" },
-                                            },
-                                            [
-                                              _c(
-                                                "v-btn",
-                                                {
-                                                  attrs: {
-                                                    color: "error ",
-                                                    fab: "",
-                                                    "x-small": "",
-                                                    dark: "",
-                                                  },
-                                                  on: {
-                                                    click: function ($event) {
-                                                      return _vm.deleteHorizontalItem(
-                                                        _vm.menuitemK
-                                                      )
-                                                    },
-                                                  },
-                                                },
-                                                [
-                                                  _c("v-icon", [
-                                                    _vm._v(
-                                                      "mdi-delete-outline"
-                                                    ),
-                                                  ]),
-                                                ],
-                                                1
-                                              ),
-                                            ],
-                                            1
-                                          ),
-                                        ],
-                                        1
-                                      ),
-                                    ],
-                                    1
-                                  )
-                                }
-                              ),
-                              _vm._v(" "),
-                              _c(
-                                "v-col",
-                                {
-                                  staticClass: "pb-0",
-                                  attrs: { cols: "12", sm: "12" },
-                                },
-                                [
-                                  _c(
-                                    "v-btn",
-                                    {
-                                      staticClass: "float-end",
-                                      attrs: { color: "info", elevation: "1" },
-                                      on: { click: _vm.addHorizontalItem },
-                                    },
-                                    [_vm._v("Add Tier")]
-                                  ),
-                                ],
-                                1
-                              ),
-                            ],
-                            2
-                          ),
-                        ],
-                        1
-                      ),
-                      _vm._v(" "),
-                      _c(
-                        "v-card",
-                        { staticClass: "pa-10 ma-2" },
-                        [
-                          _c("v-card-title", [_vm._v("Mid Nav")]),
-                          _vm._v(" "),
-                          _c(
-                            "v-card-text",
-                            [
-                              _vm._l(
-                                _vm.miditems,
-                                function (slideritem, slideritemK) {
-                                  return _c(
-                                    "v-row",
-                                    { key: slideritemK },
-                                    [
-                                      _c(
-                                        "v-col",
-                                        {
-                                          staticClass: "pa-2 ma-2",
-                                          staticStyle: {
-                                            border: "1px solid #ccc",
-                                            "box-shadow":
-                                              "0px 2px 4px rgba(0, 0, 0, 0.1)",
-                                          },
-                                          attrs: { cols: "12" },
-                                        },
-                                        [
-                                          _c(
-                                            "v-col",
-                                            {
-                                              staticClass: "pb-0",
-                                              attrs: { cols: "12", sm: "12" },
-                                            },
-                                            [
-                                              _c("v-text-field", {
-                                                attrs: { label: "Link" },
-                                                model: {
-                                                  value: slideritem.link,
-                                                  callback: function ($$v) {
-                                                    _vm.$set(
-                                                      slideritem,
-                                                      "link",
-                                                      $$v
-                                                    )
-                                                  },
-                                                  expression: "slideritem.link",
-                                                },
-                                              }),
-                                            ],
-                                            1
-                                          ),
-                                          _vm._v(" "),
-                                          _c(
-                                            "v-col",
-                                            {
-                                              staticClass: "pb-0",
-                                              attrs: { cols: "12", sm: "12" },
-                                            },
-                                            [
-                                              _c("v-text-field", {
-                                                attrs: { label: "Text" },
-                                                model: {
-                                                  value: slideritem.text,
-                                                  callback: function ($$v) {
-                                                    _vm.$set(
-                                                      slideritem,
-                                                      "text",
-                                                      $$v
-                                                    )
-                                                  },
-                                                  expression: "slideritem.text",
-                                                },
-                                              }),
-                                            ],
-                                            1
-                                          ),
-                                          _vm._v(" "),
-                                          _c(
-                                            "v-col",
-                                            {
-                                              staticClass: "pb-0 ma-2",
-                                              attrs: { cols: "12", sm: "12" },
-                                            },
-                                            [
-                                              _c("v-file-input", {
-                                                attrs: {
-                                                  accept:
-                                                    "image/png, image/jpeg, image/bmp",
-                                                },
-                                                on: {
-                                                  change: function ($event) {
-                                                    return _vm.miditems_uploadFile(
-                                                      $event,
-                                                      slideritemK
-                                                    )
-                                                  },
-                                                },
-                                              }),
-                                              _vm._v(" "),
-                                              _c("v-img", {
-                                                attrs: {
-                                                  "lazy-src":
-                                                    slideritem.homeimageurl,
-                                                  "max-height": "100",
-                                                  "max-width": "150",
-                                                  contain: "",
-                                                  src: slideritem.homeimageurl,
-                                                },
-                                              }),
-                                            ],
-                                            1
-                                          ),
-                                          _vm._v(" "),
-                                          _c(
-                                            "v-card",
-                                            {
-                                              staticClass:
-                                                "d-flex justify-end mb-6",
-                                              attrs: { flat: "", tile: "" },
-                                            },
-                                            [
-                                              _c(
-                                                "v-btn",
-                                                {
-                                                  attrs: {
-                                                    color: "error ",
-                                                    fab: "",
-                                                    "x-small": "",
-                                                    dark: "",
-                                                  },
-                                                  on: {
-                                                    click: function ($event) {
-                                                      return _vm.deleteMidItem(
-                                                        _vm.menuitemK
-                                                      )
-                                                    },
-                                                  },
-                                                },
-                                                [
-                                                  _c("v-icon", [
-                                                    _vm._v(
-                                                      "mdi-delete-outline"
-                                                    ),
-                                                  ]),
-                                                ],
-                                                1
-                                              ),
-                                            ],
-                                            1
-                                          ),
-                                        ],
-                                        1
-                                      ),
-                                    ],
-                                    1
-                                  )
-                                }
-                              ),
-                              _vm._v(" "),
-                              _c(
-                                "v-col",
-                                {
-                                  staticClass: "pb-0",
-                                  attrs: { cols: "12", sm: "12" },
-                                },
-                                [
-                                  _c(
-                                    "v-btn",
-                                    {
-                                      staticClass: "float-end",
-                                      attrs: { color: "info", elevation: "1" },
-                                      on: { click: _vm.addMidItem },
-                                    },
-                                    [_vm._v("Add Tier")]
-                                  ),
-                                ],
-                                1
-                              ),
-                            ],
-                            2
-                          ),
-                        ],
-                        1
-                      ),
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "v-card",
-                    { staticClass: "pa-2 ma-2" },
-                    [
-                      _c("v-card-title", [_vm._v("Details")]),
-                      _vm._v(" "),
-                      _c(
-                        "v-card-text",
-                        [
-                          _c(
-                            "v-row",
-                            [
-                              _c(
-                                "v-col",
-                                {
-                                  staticClass: "pb-0",
-                                  attrs: { cols: "12", sm: "12" },
-                                },
-                                [
-                                  _c("v-text-field", {
-                                    attrs: {
-                                      "error-messages": _vm.errors.contact,
-                                      label: "Contact",
-                                    },
-                                    model: {
-                                      value: _vm.form.contact,
-                                      callback: function ($$v) {
-                                        _vm.$set(_vm.form, "contact", $$v)
-                                      },
-                                      expression: "form.contact",
-                                    },
-                                  }),
-                                ],
-                                1
-                              ),
-                              _vm._v(" "),
-                              _c(
-                                "v-col",
-                                {
-                                  staticClass: "pb-0",
-                                  attrs: { cols: "12", sm: "12" },
-                                },
-                                [
-                                  _c("v-text-field", {
-                                    attrs: {
-                                      "error-messages": _vm.errors.email,
-                                      label: "Email",
-                                    },
-                                    model: {
-                                      value: _vm.form.email,
-                                      callback: function ($$v) {
-                                        _vm.$set(_vm.form, "email", $$v)
-                                      },
-                                      expression: "form.email",
-                                    },
-                                  }),
-                                ],
-                                1
-                              ),
-                              _vm._v(" "),
-                              _c(
-                                "v-col",
-                                {
-                                  staticClass: "pb-0",
-                                  attrs: { cols: "12", sm: "12" },
-                                },
-                                [
-                                  _c("v-text-field", {
-                                    attrs: {
-                                      "error-messages": _vm.errors.description,
-                                      label: "Small Description",
-                                    },
-                                    model: {
-                                      value: _vm.form.description,
-                                      callback: function ($$v) {
-                                        _vm.$set(_vm.form, "description", $$v)
-                                      },
-                                      expression: "form.description",
-                                    },
-                                  }),
-                                ],
-                                1
-                              ),
-                              _vm._v(" "),
-                              _c(
-                                "v-col",
-                                {
-                                  staticClass: "pb-0",
-                                  attrs: { cols: "12", sm: "12" },
-                                },
-                                [
-                                  _c("v-text-field", {
-                                    attrs: {
-                                      "error-messages": _vm.errors.instagram,
-                                      label: "Instagram",
-                                    },
-                                    model: {
-                                      value: _vm.form.instagram,
-                                      callback: function ($$v) {
-                                        _vm.$set(_vm.form, "instagram", $$v)
-                                      },
-                                      expression: "form.instagram",
-                                    },
-                                  }),
-                                ],
-                                1
-                              ),
-                              _vm._v(" "),
-                              _c(
-                                "v-col",
-                                {
-                                  staticClass: "pb-0",
-                                  attrs: { cols: "12", sm: "12" },
-                                },
-                                [
-                                  _c("v-text-field", {
-                                    attrs: {
-                                      "error-messages": _vm.errors.linkedin,
-                                      label: "Linkedin",
-                                    },
-                                    model: {
-                                      value: _vm.form.linkedin,
-                                      callback: function ($$v) {
-                                        _vm.$set(_vm.form, "linkedin", $$v)
-                                      },
-                                      expression: "form.linkedin",
-                                    },
-                                  }),
-                                ],
-                                1
-                              ),
-                              _vm._v(" "),
-                              _c(
-                                "v-col",
-                                {
-                                  staticClass: "pb-0",
-                                  attrs: { cols: "12", sm: "12" },
-                                },
-                                [
-                                  _c("v-text-field", {
-                                    attrs: {
-                                      "error-messages": _vm.errors.twitter,
-                                      label: "Twitter",
-                                    },
-                                    model: {
-                                      value: _vm.form.twitter,
-                                      callback: function ($$v) {
-                                        _vm.$set(_vm.form, "twitter", $$v)
-                                      },
-                                      expression: "form.twitter",
-                                    },
-                                  }),
-                                ],
-                                1
-                              ),
-                              _vm._v(" "),
-                              _c(
-                                "v-col",
-                                {
-                                  staticClass: "pb-0",
-                                  attrs: { cols: "12", sm: "12" },
-                                },
-                                [
-                                  _c("v-text-field", {
-                                    attrs: {
-                                      "error-messages": _vm.errors.youtube,
-                                      label: "Youtube",
-                                    },
-                                    model: {
-                                      value: _vm.form.youtube,
-                                      callback: function ($$v) {
-                                        _vm.$set(_vm.form, "youtube", $$v)
-                                      },
-                                      expression: "form.youtube",
-                                    },
-                                  }),
-                                ],
-                                1
-                              ),
-                            ],
-                            1
-                          ),
-                        ],
-                        1
-                      ),
-                    ],
-                    1
-                  ),
-                  _vm._v(" "),
-                  _c(
-                    "v-row",
-                    [
-                      _c(
-                        "v-col",
-                        {
-                          staticClass: "mt-2",
-                          attrs: { cols: "12", sm: "12" },
-                        },
-                        [
-                          _c(
-                            "v-btn",
-                            {
-                              attrs: {
-                                color: "secondary",
-                                elevation: "1",
-                                large: "",
-                                raised: "",
-                                loading: _vm.btnloading,
-                                disabled: _vm.btnloading,
-                              },
-                              on: { click: _vm.addSetting },
-                            },
-                            [_vm._v("Save")]
-                          ),
-                        ],
-                        1
-                      ),
-                    ],
-                    1
-                  ),
-                ],
-                1
-              ),
-            ],
-            1
-          ),
-        ],
-        1
-      ),
-    ],
-    1
-  )
-}
-var staticRenderFns = []
-render._withStripped = true
-
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Setting_vue_vue_type_template_id_13d8fa81__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/lib/index.js??vue-loader-options!./Setting.vue?vue&type=template&id=13d8fa81 */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/lib/loaders/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/lib/index.js??vue-loader-options!./resources/js/views/Setting.vue?vue&type=template&id=13d8fa81");
 
 
 /***/ })

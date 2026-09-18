@@ -1,511 +1,1389 @@
-@extends ('layouts.main')
+@extends('layouts.main')
+
 @section('content')
 
-<section class="cart-banner shop-banner product-banner">
-    <div class="container">
-        <div class="cart-banner-text" data-aos="fade-up" data-aos-duration="1000">
-            <h4>Pick Perfection</h4>
-            <h1>And Be Bold! </h1>
-        </div>
-    </div>
-</section>
-@php
-    if(isset($defaltSelection) && $defaltSelection && !empty($defaltSelection)) {
-        $img_urls = json_decode($defaltSelection->images);
-		$unit_price = $defaltSelection->price;
-    } 
-	else {
-		$img_urls = array($product->image_url);
-		$unit_price = $product->price;
+    <!-- Banner -->
+    <section class="collection-banner text-center py-10 bg-gray-100">
+        <h2 class="text-2xl font-bold">PRODUCT DETAILS</h2>
+        <p class="text-gray-500">Home / Product Details</p>
+    </section>
+    
+   
+
+   @php
+
+    /*
+    |--------------------------------------------------------------------------
+    | SELECTED VARIATION
+    |--------------------------------------------------------------------------
+    */
+    $selectedVariation = $defaltSelection instanceof \App\Models\ProductVariation
+        ? $defaltSelection
+        : null;
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | PRICE
+    |--------------------------------------------------------------------------
+    */
+    $unit_price = $selectedVariation
+        ? (float) $selectedVariation->price
+        : (float) $product->price;
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | PRODUCT IMAGES
+    |--------------------------------------------------------------------------
+    |
+    | IMPORTANT:
+    | We intentionally DO NOT use:
+    |
+    | $selectedVariation->image_urls
+    |
+    | because that accessor was causing the YUPO product page
+    | to fail.
+    |
+    */
+    $img_urls = [];
+
+    if ($selectedVariation && !empty($selectedVariation->images)) {
+
+        $rawImages = $selectedVariation->images;
+
+        if (is_array($rawImages)) {
+
+            $decodedImages = $rawImages;
+
+        } else {
+
+            $decodedImages = json_decode(
+                $rawImages,
+                true
+            );
+        }
+
+        if (is_array($decodedImages)) {
+
+            foreach ($decodedImages as $image) {
+
+                if (
+                    is_string($image) &&
+                    trim($image) !== ''
+                ) {
+
+                    $image = trim($image);
+
+                    /*
+                    |--------------------------------------------------------------------------
+                    | External YUPO/CDN URL
+                    |--------------------------------------------------------------------------
+                    */
+                    if (
+                        str_starts_with($image, 'http://') ||
+                        str_starts_with($image, 'https://')
+                    ) {
+
+                        $host = parse_url(
+                            $image,
+                            PHP_URL_HOST
+                        );
+
+                        $appHost = parse_url(
+                            config('app.url'),
+                            PHP_URL_HOST
+                        );
+
+                        /*
+                        | Local LoveOfFashion URL
+                        */
+                        if (
+                            $host &&
+                            $appHost &&
+                            strcasecmp($host, $appHost) === 0
+                        ) {
+
+                            $path = ltrim(
+                                parse_url(
+                                    $image,
+                                    PHP_URL_PATH
+                                ) ?? '',
+                                '/'
+                            );
+
+                            if (
+                                !str_starts_with(
+                                    $path,
+                                    'storage/'
+                                )
+                            ) {
+                                $path = 'storage/' . $path;
+                            }
+
+                            $img_urls[] = asset($path);
+
+                        } else {
+
+                            /*
+                            | YUPO / external image
+                            | Keep original URL
+                            */
+                            $img_urls[] = $image;
+                        }
+
+                    } else {
+
+                        /*
+                        |--------------------------------------------------------------------------
+                        | Local image
+                        |--------------------------------------------------------------------------
+                        */
+
+                        $path = ltrim(
+                            $image,
+                            '/'
+                        );
+
+                        if (
+                            !str_starts_with(
+                                $path,
+                                'storage/'
+                            )
+                        ) {
+                            $path = 'storage/' . $path;
+                        }
+
+                        $img_urls[] = asset($path);
+                    }
+                }
+            }
+        }
     }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | PRODUCT IMAGE FALLBACK
+    |--------------------------------------------------------------------------
+    */
+    if (empty($img_urls)) {
+
+        $productImage = $product->image_url;
+
+        if (!empty($productImage)) {
+            $img_urls[] = $productImage;
+        }
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | FINAL FALLBACK
+    |--------------------------------------------------------------------------
+    */
+    if (empty($img_urls)) {
+
+        $img_urls[] = asset(
+            'assets/images/no-image.png'
+        );
+    }
+
 @endphp
-<style>
-    .size-table-row {
-    font-size: 20px;
-    border: 1px solid #80808099;
-    transition: all 0.9s;
-    display:inline-block;
-    margin: 10px;
-    width:auto;
-    padding: 0px 10px;
-    
-}
-.size-table-row.active {
-    background: #2d318d;
-    color: white;
-    position: relative;
-}
-.size-table-row.active button{
-    color:white;
-}
-table {
-    border-collapse: collapse;
-}
 
-td[colspan="2"] {
-    /* grid-column: span 2; */
-}
+    <!-- Product Section -->
+    <section class="max-w-7xl mx-auto px-4 py-12 lg:flex gap-12">
 
-td {
-    /* border: 1px solid black;  Add border lines */
-    padding: 5px
-}
-tr.size-table-row:hover {
-    background:#2d318d;
-}
-tr.size-table-row:hover button{
-    color:white;
-}
-.descriptionn {
-    font-size: 18px;
-}
-.descriptionn  table{
- width:100%;
-}
-.descriptionn  table tr td{
-    padding: 15px !important;
-}
-.descriptionn h2 {
-    color: #00000078;
-    font-family: 'Montserrat';
-    font-weight: 400;
-    font-size: clamp(12px, 4vw, 17px);
-}
+        <!-- =========================================================
+             LEFT: IMAGE GALLERY
+        ========================================================== -->
+        <div class="lg:w-1/2">
 
-</style>
-<section class="single-product">                       
-<div class="container">
-    <div class="row no-gutters">
-        <div class="col-md-12">  <span class="font-weight-bold">{{$product->product_name}}</span></div>
-        <div class="col-md-6">
-            <div class="card">
-                <div class="main">
-                  <div class="slider slider-for">
-					@foreach($img_urls as $img_url)
-						<div><img src="{{$img_url}}" /></div>
-					@endforeach
-                  </div>
-                  <div class="slider slider-nav">
-				  	@foreach($img_urls as $img_url)
-						<div><img src="{{$img_url}}" /></div>
-					@endforeach
-                  </div>
-                </div>
+            <!-- Main Image -->
+            <div class="relative overflow-hidden rounded-xl border group">
+                <img
+    id="mainImage"
+    src="{{ $img_urls[0] }}"
+    alt="{{ $product->product_name }}"
+    class="w-full h-[500px] object-cover transition duration-500 group-hover:scale-105"
+    onerror="this.onerror=null;this.src='{{ asset('assets/images/no-image.png') }}';"
+>
             </div>
+
+            <!-- Thumbnails -->
+            <div
+                id="thumbnailContainer"
+                class="flex gap-3 mt-4 overflow-x-auto"
+            >
+
+                @foreach ($img_urls as $img)
+
+    <img
+        src="{{ $img }}"
+        alt="{{ $product->product_name }}"
+        onclick="changeImage(this)"
+        class="thumbnail w-20 h-24 object-cover cursor-pointer border-2 border-transparent hover:border-[#D4AF37] rounded-lg"
+        onerror="this.onerror=null;this.src='{{ asset('assets/images/no-image.png') }}';"
+    >
+
+@endforeach
+
+            </div>
+
         </div>
-        <div class="col-md-6 px-5">
-            <div class="price-star d-flex justify-content-between">
-                <div class="flexxx">
-                    <h4 class="font-weight-bold total-price">${{$unit_price}}</h4>
-                    <!-- <h5>$199.99</h5>
-                    <span class="on-sale">ON SALE</span> -->
-                </div>
-                <div class="d-flex flex-row align-items-center">
-                    @php
-                        $averageRating = $product->reviews_avg(); // Get the rounded average rating
-                        $fullStars = floor($averageRating); // Number of full stars
-                        $halfStar = ($averageRating - $fullStars >= 0.25 && $averageRating - $fullStars <= 0.75) ? 1 : 0; // Check if there should be a half star
-                        $emptyStars = 5 - $fullStars - $halfStar; // Remaining stars are empty
-                    @endphp
-                    <div class="p-ratings">
-                        @for ($i = 0; $i < $fullStars; $i++)
-                            <i class="fa-solid fa-star"></i>
-                        @endfor
 
-                        @if ($halfStar)
-                            <i class="fa-solid fa-star-half-stroke"></i>
-                        @endif
 
-                        @for ($i = 0; $i < $emptyStars; $i++)
-                            <i class="fa-regular fa-star"></i> <!-- Assuming you use a different class for empty stars -->
-                        @endfor
-                    </div>
-                    <span class="ml-1">{{ number_format($averageRating, 1) }} / 5.0 <b>({{ count($reviews) }})</b></span>
-                </div>
+        <!-- =========================================================
+             RIGHT: PRODUCT INFO
+        ========================================================== -->
+        <div class="lg:w-1/2 mt-10 lg:mt-0">
+
+            <h1 class="text-3xl font-bold mb-2">
+                {{ $product->product_name }}
+            </h1>
+
+
+            <!-- PRICE -->
+            <p class="text-2xl font-semibold mb-4">
+
+                @if($product->discount > 0)
+
+                    <span
+                        class="discount-price"
+                        style="text-decoration: line-through;"
+                    >
+                        ${{ number_format($product->price, 2) }}
+                    </span>
+
+                    <span class="total-price">
+                        ${{ number_format($product->discount, 2) }}
+                    </span>
+
+                @else
+
+                    <span class="total-price">
+                        ${{ number_format($unit_price, 2) }}
+                    </span>
+
+                @endif
+
+            </p>
+
+
+            <!-- RATING -->
+            <div class="flex items-center gap-2 mb-6 text-yellow-500">
+
+                @php
+                    $avg = $product->reviews_avg();
+                @endphp
+
+                @for ($i = 0; $i < floor($avg); $i++)
+                    ★
+                @endfor
+
+                <span class="text-gray-500 text-sm">
+                    ({{ count($reviews) }} reviews)
+                </span>
+
             </div>
-            <div class="all-sizes">
-                <div class="flex-sizes">
-                    @if($defaltSelection)
-                        @php
-                        $currentActives = [];
-                        @endphp
-                        @foreach($options as $optionk=>$option)
-                        @php
-                        $addtionalHtml = '';
-                        $additionalPrice = '';
-                        @endphp
-                        <div class="list-item" id="selectionContext{{$loop->index}}">
-                            <div class="list-heading">
-                                <!-- <h5><span>Step {{($loop->iteration+1)}}</span><strong class="orangeClr">Select
-                                        {{ucwords($option->label)}}</strong></h5> -->
-                            </div>
-                            <div class="list-content">
-                                <div class="material-price-table">
-                                    <table id="sizeTable" style="font-size:20px">
-                                        <thead>
-                                            <tr>
-                                                <th>{{ucwords($option->label)}} : </th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            @foreach($option->option_values as $val)
-                                            @if(!$loop->parent->last)
-                                            @php
-                                            if($defaltSelection->variation_values()->where('product_option_value_id',
-                                            $val->id)->count()>0){
-                                            $currentActives[] = $val->id;
-                                            }
-                                            @endphp
-                                            @else
-                                            @php
-                                            $valueAddedPrice =
-                                            $product->variationoptions()->whereIn('product_option_value_id',
-                                            [...$currentActives, $val->id])
-                                            ->groupBy('product_variation_id')->select('product_variation_id',
-                                            \Illuminate\Support\Facades\DB::raw('COUNT(product_variation_options.id) as
-                                            tt_count'))
-                                            ->having('tt_count','=',count([...$currentActives, $val->id]))->first();
-                                            if($valueAddedPrice){
-                                            $variation =
-                                            \App\Models\ProductVariation::find($valueAddedPrice->product_variation_id);
-                                            @endphp
-                                            <?php $additionalPrice = '<span class="price">+$'.number_format(($variation->price-$product->price), 2).'</span>'; ?>
-                                            @php
-                                            }
-                                            @endphp
-                                            @endif
-    
-                                            <tr class="size-table-row {{$defaltSelection->variation_values()->where('product_option_value_id', $val->id)->count()>0?'active':''}}">
-                                                <td onclick="selectVariants(this)" data-name="option[{{$option->id}}]"
-                                                    data-val="{{$val->id}}" class="option-renderer">
-                                                    <div class="d-flex align-item-center">
-                                                        <div class="form-input-label">
-                                                        <button  <?=$defaltSelection->variation_values()->where('product_option_value_id',
-                                                            $val->id)->count()>0?'checked':'' ?>><?php print $val->value; ?></button>
-                                                            <!-- <input class="form-check-label"
-                                                                <?=$defaltSelection->variation_values()->where('product_option_value_id',
-                                                            $val->id)->count()>0?'checked':'' ?> type="checkbox" /> -->
-                                                            
-                                                            @if($val->is_image==1)
-                                                                <!-- <img src="{{$val->file_url}}" /> -->
-                                                                <!-- @if($val->file_url_2&&$defaltSelection->variation_values()->where('product_option_value_id',
-                                                                $val->id)->count()>0)
-                                                                    <?php 
-                                                                        $addtionalHtml = '<div class="detail-container-2"><div class="show-popover show-popover-2">
-                                                                                <img src="'.$val->file_url_2.'" />
-                                                                            </div></div>'
-                                                                    ?>
-                                                                @endif -->
-                                                            @else
-                                                            @if($val->file_url_2)
-                                                                <!-- <img src="{{$val->file_url_2}}" /> -->
-                                                            @endif
-                                                            {{--
-                                                            <!-- @if($defaltSelection->variation_values()->where('product_option_value_id',
-                                                            $val->id)->count()>0)
-                                                                <div class="detail-container">
-                                                                    <div class="show-popover">
-                                                                        <h4 class="material-heading">
-                                                                            <?php //print $val->value; ?>
-                                                                        </h4>
-                                                                        <video width="320" height="240" controls>
-                                                                            <source src="{{$val->file_url}}" type="video/mp4">
-                                                                            Your browser does not support the video tag.
-                                                                        </video>
-                                                                        @if($val->content)
-                                                                        <div class="material-content">
-                                                                            <?php //print $val->content; ?>
-                                                                        </div>
-                                                                        @endif
-                                                                    </div>
-                                                                </div>
-                                                            @endif -->
-                                                            --}}
-                                                            @endif
-                                                            <?php //print $val->value; ?>
-                                                        </div>
-                                                        <?php //print $additionalPrice; ?>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                            @endforeach
-                                        </tbody>
-                                    </table>
-                                    <?php print $addtionalHtml; ?>
-                                </div>
-                            </div>
-                        </div>
-                        <form method="GET" action="{{route('products.normal.variantcheck', $product)}}" id="variant-check">
-                            @foreach($options as $option)
-                            <div class="d-none">
-                                <label class="select-labels">Select {{$option->label}}</label>
-                                <select onchange="getVariants()" name="option[{{$option->id}}]"
-                                    id="optionSelect{{$option->id}}">
-                                    <option value="">Select {{$option->label}}</option>
-                                    @foreach($option->option_values as $val)
-                                    <option {{$defaltSelection->variation_values()->where('product_option_value_id',
-                                        $val->id)->count()>0?'selected':''}} value="{{$val->id}}">{{$val->value}}</option>
-                                    @endforeach
-                                </select>
-                            </div>
+
+
+            <!-- =====================================================
+                 VARIANTS
+            ====================================================== -->
+
+            @if ($defaltSelection)
+
+                @foreach ($options as $option)
+
+                    <div class="variant-row">
+
+                        <label class="variant-label">
+                            {{ $option->label }}
+                        </label>
+
+                        <select
+                            class="variant-select"
+                            onchange="selectVariants(this)"
+                            data-option-label="{{ $option->label }}"
+                        >
+
+                            <option value="">
+                                Choose an option
+                            </option>
+
+                            @foreach ($option->option_values as $val)
+
+                                <option value="{{ $val->id }}">
+                                    {{ $val->value }}
+                                </option>
+
                             @endforeach
-                        </form>
-                        @endforeach
-                    @endif
-                    <!-- @if(isset($options))
-                        @foreach($options as $key => $option)
-                            <h4>{{$option->label}}:</h4>
-                            @if(isset($option->option_values))
-                                <ul class="classic-list">
-                                    @foreach($option->option_values as $option_value)
-                                        <li><button>{{$option_value->value}}</button></li>
-                                    @endforeach
-                                </ul>
-                            @endif
-                        @endforeach
-                    @endif -->
-                    <!-- <div class="flex-sizes">
-                    <h4>Size: <button>View Size Guide</button></h4>
-                    <ul>
-                        <li><button>S</button></li>
-                        <li><button>M</button></li>
-                        <li><button>L</button></li>
-                        <li><button>XL</button></li>
-                        <li><button>2XL</button></li>
-                        <li><button>3XL</button></li>
-                        <li><button>4XL</button></li>
-                    </ul>
-                    </div> -->
-                </div>
-    
-                <div class="quantity">
-                    <h4>Quantity:</h4>
-                    <div class="quantity-lower">
-                    <div class="quantity-meter">
-                        <button class="decrement">-</button>
-                        <span>1</span>
-                        <button class="increment">+</button>
+
+                        </select>
+
                     </div>
-                    
-                    @if(isset($defaltSelection->in_stock) && $defaltSelection->in_stock == 1)            
-                        @auth
-                            <form method="POST" action="{{route('cart.add')}}">
-                                @csrf
-                                <input type="hidden" name="product_id" value="{{$product->id}}" />
-                                @if(isset($defaltSelection->id))<input type="hidden" name="variation_id" value="{{$defaltSelection->id}}" />@endif
-                                <input type="hidden" name="qty" id="form-qty" value="1" />
-                                <!-- <button class="personalize second-personalize">Add to Cart</button> -->
-                                <button><span>ADD TO CART</span><span>·</span><span class="total-price">${{$unit_price}}</span></button>
-                            </form>
-                        @else
-                            <button class="btn" data-bs-toggle="modal" href="#exampleModalToggle" role="button"><span>ADD TO CART</span><span>·</span><span class="total-price">${{$unit_price}}</span></button>
-                        @endauth
-                        
-                    @else
-                        <button class="btn"><span>OUT OF STOCK</span></button>
-                    @endif
-                    </div>
-                    
+
+                @endforeach
+
+            @endif
+
+
+            <!-- =====================================================
+                 CART
+            ====================================================== -->
+
+            <div class="cart-row">
+
+                <!-- Quantity -->
+                <div class="quantity-box">
+
+                    <button
+                        type="button"
+                        class="qty-btn decrement"
+                    >
+                        -
+                    </button>
+
+                    <span class="quantity-value">
+                        1
+                    </span>
+
+                    <button
+                        type="button"
+                        class="qty-btn increment"
+                    >
+                        +
+                    </button>
+
                 </div>
-                {{-- <div class="descriptionn">
-                    <span></span>
-                    {!! $product->description !!}
-                </div> --}}
+
+
+                <!-- Add To Cart -->
+                @if ($selectedVariation && $selectedVariation->in_stock == 1)
+
+                    <form
+                        method="POST"
+                        action="{{ route('cart.add') }}"
+                        class="cart-form"
+                        id="cartForm"
+                    >
+
+                        @csrf
+
+                        <input
+                            type="hidden"
+                            name="product_id"
+                            value="{{ $product->id }}"
+                        >
+
+                        <input
+                            type="hidden"
+                            name="variation_id"
+                            id="variation-id"
+                            value="{{ $selectedVariation->id }}"
+                        >
+
+                        <input
+                            type="hidden"
+                            name="qty"
+                            id="form-qty"
+                            value="1"
+                        >
+
+                        <button
+                            type="submit"
+                            class="cart-btn"
+                            id="addToCartBtn"
+                        >
+                            ADD TO CART
+                        </button>
+
+                    </form>
+
+                @else
+
+                    <button
+                        type="button"
+                        class="cart-btn out-stock"
+                        disabled
+                    >
+                        OUT OF STOCK
+                    </button>
+
+                @endif
+
             </div>
-        </div>
-       
-        
-    </div>
-    <div class="row">
-        <div class="descriptionn">
-            {!! $product->description !!}
-        </div>
-    </div>
-</div>
-</section>			
-    @if(isset($recommended_products) && count($recommended_products) > 0)
-        <section class="recommended">
-            <div class="container">
-                <div class="recommended-main">
-                    <div class="shop-right">
-                        <div class="shop-all-products productss">
-                            <h3>recommended for you</h3>
-                            <div class="row">
-                                @foreach($recommended_products as $recomended_product)
-                                    @php 
-                                        if(isset($recomended_product->default_selection_variation) && $recomended_product->default_selection_variation && !empty($recomended_product->default_selection_variation)) 
-                                        {
-                                            $img_urls = $recomended_product->default_selection_variation->images;
-                                            $img_urls = json_decode($img_urls)[0];
-                                        } 
-                                        else {
-                                            $img_urls = $recomended_product->image_url;
-                                        }
-                                    @endphp
-                                    <div class="col-lg-3" data-aos="zoom-in" data-aos-duration="700">
-                                        <div class="shop-product-item">
-                                        <a href="{{ route('product', ['slug' => $recomended_product->product_slug]) }}"> 
-                                            <div class="item-img">
-                                            <img src="{{$img_urls}}">
-                                            </div>
-                                            <div class="item-content">
-                                                <h5 data-aos="fade-right" data-aos-duration="300">{{ $recomended_product->product_name }}</h5>
-                                                <h6>USD ${{ $recomended_product->price }}</h6>
-                                            </div>
-                                        </a>
-                                        </div>
-                                    </div>
-                                @endforeach
-                            </div>
-                        </div>
-                    </div>
-                </div>
+
+
+            <!-- Description -->
+            <div class="mt-8 text-gray-700">
+                {!! $product->description !!}
             </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =============================================================
+         RECOMMENDED PRODUCTS
+    ============================================================= -->
+
+    @if (isset($recommended_products) && count($recommended_products) > 0)
+
+        <section class="py-16 bg-gray-50">
+
+            <div class="max-w-7xl mx-auto px-4">
+
+                <h2 class="text-3xl font-bold text-center mb-10">
+                    Recommended
+                </h2>
+
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+
+                    @foreach ($recommended_products as $item)
+
+                        @php
+
+                            /*
+                            |--------------------------------------------------------------------------
+                            | Recommended Product Image
+                            |--------------------------------------------------------------------------
+                            */
+
+                            $recommendedVariation =
+                                $item->default_selection_variation ?? null;
+
+                            if (
+                                $recommendedVariation &&
+                                !empty($recommendedVariation->images)
+                            ) {
+
+                                $recommendedImages =
+                                    is_array($recommendedVariation->images)
+                                        ? $recommendedVariation->images
+                                        : json_decode(
+                                            $recommendedVariation->images,
+                                            true
+                                        );
+
+                                $recommendedImages =
+                                    is_array($recommendedImages)
+                                        ? $recommendedImages
+                                        : [];
+
+                                $img = !empty($recommendedImages[0])
+                                    ? $item->resolveImageUrl(
+                                        $recommendedImages[0]
+                                    )
+                                    : $item->image_url;
+
+                            } else {
+
+                                $img = $item->image_url;
+
+                            }
+
+                            if (empty($img)) {
+                                $img = asset(
+                                    'assets/images/no-image.png'
+                                );
+                            }
+
+                        @endphp
+
+
+                        <a
+                            href="{{ route('product', $item->product_slug) }}"
+                            class="block"
+                        >
+
+                            <img
+                                src="{{ $img }}"
+                                alt="{{ $item->product_name }}"
+                                class="w-full h-60 object-cover rounded"
+                                loading="lazy"
+                                onerror="this.onerror=null;this.src='{{ asset('assets/images/no-image.png') }}';"
+                            >
+
+                            <h4 class="mt-2 text-sm font-semibold">
+                                {{ $item->product_name }}
+                            </h4>
+
+                            <p class="text-gray-500 text-sm">
+                                ${{ number_format($item->price, 2) }}
+                            </p>
+
+                        </a>
+
+                    @endforeach
+
+                </div>
+
+            </div>
+
         </section>
+
     @endif
 
 
-  
+    <!-- =============================================================
+         REVIEWS
+    ============================================================= -->
 
-    <section class="product-review">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="product-title">
-                        <h1>Customer Reviews  </h1>
-                    </div>
-                </div>
-                @if(count($reviews) > 0)
-                    <div class="col-lg-9">
-                        @foreach ($reviews as $review)
-                            <div class="all-reviews">
-                                <div class="review-item">
-                                    <div class="user-info">
-                                        <div class="user-img">
-                                            <img src="{{url('/assets/images/man.png')}}">
-                                        </div>
-                                        <h5>{{$review->user_name}}</h5>
-                                        <p>@if($review->product_detail){{ $review->product_detail->created_at->format('M d, Y') }}@endif</p>
+    <section class="py-16">
 
-                                    </div>
-                                    <div class="user-review">
-                                        <div class="review-header">
-                                            <ul class="review-sticker">
-                                                @if($review->rating == 1)
-                                                    <li><i class="fas fa-star"></i></li>
-                                                    <li><i class="fa-regular fa-star"></i></li>
-                                                    <li><i class="fa-regular fa-star"></i></li>
-                                                    <li><i class="fa-regular fa-star"></i></li>
-                                                    <li><i class="fa-regular fa-star"></i></li>
-                                                @elseif($review->rating == 2)
-                                                    <li><i class="fas fa-star"></i></li>
-                                                    <li><i class="fas fa-star"></i></li>
-                                                    <li><i class="fa-regular fa-star"></i></li>
-                                                    <li><i class="fa-regular fa-star"></i></li>
-                                                    <li><i class="fa-regular fa-star"></i></li>
-                                                @elseif($review->rating == 3)
-                                                    <li><i class="fas fa-star"></i></li>
-                                                    <li><i class="fas fa-star"></i></li>
-                                                    <li><i class="fas fa-star"></i></li>
-                                                    <li><i class="fa-regular fa-star"></i></li>
-                                                    <li><i class="fa-regular fa-star"></i></li>
-                                                @elseif($review->rating == 4)
-                                                    <li><i class="fas fa-star"></i></li>
-                                                    <li><i class="fas fa-star"></i></li>
-                                                    <li><i class="fas fa-star"></i></li>
-                                                    <li><i class="fas fa-star"></i></li>
-                                                    <li><i class="fa-regular fa-star"></i></li>
-                                                @elseif($review->rating == 5)
-                                                    <li><i class="fas fa-star"></i></li>
-                                                    <li><i class="fas fa-star"></i></li>
-                                                    <li><i class="fas fa-star"></i></li>
-                                                    <li><i class="fas fa-star"></i></li>
-                                                    <li><i class="fas fa-star"></i></li>
-                                                @endif
-                                            </ul>
-                                        </div>
-                                        <div class="review-body">
-                                            <h6 class="title">{{$review->comment_heading}}</h6>
-                                            <p class="review-para">{{$review->comment_text}}</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        @endforeach
-                    </div>   
-                @else
-                    <div class="col-lg-9">
-                        <div class="alert alert-primary fs-5" role="alert">
-                            This product has no reviews yet.
+        <div class="max-w-5xl mx-auto px-4">
+
+            <h2 class="text-3xl font-bold mb-8">
+                Customer Reviews
+            </h2>
+
+
+            @if (count($reviews) > 0)
+
+                @foreach ($reviews as $review)
+
+                    <div class="border-b py-4">
+
+                        <h5 class="font-semibold">
+                            {{ $review->user_name }}
+                        </h5>
+
+                        <div class="text-yellow-500">
+
+                            @for ($i = 0; $i < $review->rating; $i++)
+                                ★
+                            @endfor
+
                         </div>
+
+                        <p class="text-gray-600 mt-2">
+                            {{ $review->comment_text }}
+                        </p>
+
                     </div>
-                @endif
-                @if($review_status)
-                    <div class="col-lg-3">
-                        <div class="rating-section">
-                            <div class="rating-div">
-                                <div class="rating-img">
-                                {{-- <img src="https://signkings.com/assets/images/rate-2.png"> --}}
-                                <img src="{{url('/assets/images/rate-2.png')}}">
-                                </div>
-                                <div class="rating-body">
-                                    <h5>Have you bought this item?</h5>
-                                    <a href="{{route('review', ['slug' => $product->product_slug])}}">WRITE A REVIEW</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                @endif
-                @if(count($reviews) > 5)
-                <div class="col-lg-9">
-                    <div class="see-button">
-                        <a href="{{route('allreviews', ['slug' => $product->product_slug])}}" class="btn greener">See all Reviews</a>
-                    </div>
-                </div>
-                @endif
-            </div>
+
+                @endforeach
+
+            @else
+
+                <p>
+                    No reviews yet.
+                </p>
+
+            @endif
+
         </div>
+
     </section>
-  
-
- 
-
 
 @endsection
+
+
+<!-- ================================================================
+     CSS
+================================================================ -->
+
+@push('css')
+
+<style>
+
+    /* =========================================================
+       VARIANTS
+    ========================================================== */
+
+    .variant-row {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        padding: 16px 0;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .variant-label {
+        width: 120px;
+        flex-shrink: 0;
+        font-size: 16px;
+        font-weight: 500;
+    }
+
+    .variant-select {
+        flex: 1;
+        height: 42px;
+        padding: 0 15px;
+        border: 1px solid #ccc;
+        font-size: 15px;
+        background: #fff;
+        outline: none;
+    }
+
+    .variant-select:focus {
+        border-color: #D4AE54;
+    }
+
+
+    /* =========================================================
+       CART
+    ========================================================== */
+
+    .cart-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .quantity-box {
+        display: flex;
+        align-items: center;
+        border: 1px solid #ddd;
+        height: 42px;
+    }
+
+    .qty-btn {
+        width: 40px;
+        height: 40px;
+        border: none;
+        background: white;
+        cursor: pointer;
+        font-size: 18px;
+    }
+
+    .qty-btn:hover {
+        background: #f5f5f5;
+    }
+
+    .quantity-value {
+        width: 40px;
+        text-align: center;
+        font-size: 16px;
+    }
+
+    .cart-form {
+        margin: 0;
+    }
+
+    .cart-btn {
+        height: 42px;
+        padding: 0 28px;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 16px;
+        color: #000;
+
+        background: linear-gradient(
+            90deg,
+            rgba(212,174,84,1) 0%,
+            rgba(248,224,166,1) 47%,
+            rgba(212,174,84,1) 100%
+        );
+    }
+
+    .cart-btn:hover {
+        opacity: .9;
+    }
+
+    .out-stock {
+        background: #ccc;
+        cursor: not-allowed;
+    }
+
+
+    /* =========================================================
+       PRICE
+    ========================================================== */
+
+    .discount-price {
+        color: #777;
+        margin-right: 8px;
+    }
+
+    .total-price {
+        color: #D4AE54;
+        margin-left: 5px;
+    }
+
+
+    /* =========================================================
+       THUMBNAILS
+    ========================================================== */
+
+    .thumbnail {
+        transition: all .2s ease;
+    }
+
+    .thumbnail:hover {
+        border-color: #D4AF37 !important;
+    }
+
+    .active-thumb {
+        border-color: #D4AF37 !important;
+    }
+
+
+    /* =========================================================
+       MOBILE
+    ========================================================== */
+
+    @media (max-width: 640px) {
+
+        .variant-row {
+            display: block;
+        }
+
+        .variant-label {
+            display: block;
+            width: auto;
+            margin-bottom: 8px;
+        }
+
+        .variant-select {
+            width: 100%;
+        }
+
+        .cart-row {
+            width: 100%;
+        }
+
+        .cart-btn {
+            padding: 0 18px;
+            font-size: 14px;
+        }
+
+    }
+
+</style>
+
+@endpush
+
+
+<!-- ================================================================
+     JAVASCRIPT
+================================================================ -->
+
 @push('js')
+
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
 <script>
-	function getVariants() {
-        $('#variant-check')[0].submit()
-    }
-	function selectVariants(obj) {
-        let inpName = $(obj).data('name')
-        let val = $(obj).data('val')
-        $('[name="' + inpName + '"]').val(val)
-        getVariants();
-    }
 
-	$(document).ready(function() {
-        updateTotalPrice(); // Update total price initially
+    /*
+    |--------------------------------------------------------------------------
+    | Product Variations
+    |--------------------------------------------------------------------------
+    */
 
-        $('.increment, .decrement').click(function() {
-            var quantity = parseInt($(this).siblings('span').text());
-            if ($(this).hasClass('increment')) {
-                quantity++;
-            } else {
-                quantity = Math.max(1, quantity - 1);
+const variations = @json($variationsForJs);
+    /*
+    |--------------------------------------------------------------------------
+    | Initial Values
+    |--------------------------------------------------------------------------
+    */
+
+    let unitPrice = parseFloat(@json($unit_price)) || 0;
+
+    let selectedOptions = {};
+
+    console.log('All variations:', variations);
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Variant Selection
+    |--------------------------------------------------------------------------
+    */
+
+    function selectVariants(el) {
+
+        const optionValueId = el.value;
+        const groupKey = el.dataset.optionLabel;
+
+        /*
+        |--------------------------------------------------------------------------
+        | Remove Selection
+        |--------------------------------------------------------------------------
+        */
+
+        if (!optionValueId) {
+
+            delete selectedOptions[groupKey];
+
+            resetVariationState();
+
+            return;
+        }
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Save Selected Option
+        |--------------------------------------------------------------------------
+        */
+
+        selectedOptions[groupKey] = String(optionValueId);
+
+        const selectedIds = Object.values(selectedOptions)
+            .map(String);
+
+
+        console.log(
+            'Selected options:',
+            selectedIds
+        );
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Find Exact Variation
+        |--------------------------------------------------------------------------
+        */
+
+        const matched = variations.find(function (variation) {
+
+            if (
+                !variation.variation_values ||
+                !Array.isArray(variation.variation_values)
+            ) {
+                return false;
             }
-            $(this).siblings('span').text(quantity);
-			$('#form-qty').val(quantity);
-            updateTotalPrice();
+
+            const variationOptionIds =
+                variation.variation_values.map(function (item) {
+
+                    return String(
+                        item.product_option_value_id
+                    );
+
+                });
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | EXACT MATCH
+            |--------------------------------------------------------------------------
+            */
+
+            return (
+                selectedIds.length === variationOptionIds.length &&
+                selectedIds.every(function (id) {
+                    return variationOptionIds.includes(id);
+                })
+            );
+
         });
 
-        function updateTotalPrice() {
-            var unitPrice = {{$unit_price}};
-            var quantity = parseInt($('.quantity-meter span').text());
-            var totalPrice = unitPrice * quantity;
-            $('.total-price').text(totalPrice.toFixed(2));
+
+        console.log(
+            'Matched variation:',
+            matched
+        );
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | No Match Yet
+        |--------------------------------------------------------------------------
+        */
+
+        if (!matched) {
+
+            $('#variation-id').val('');
+
+            return;
         }
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Update Price
+        |--------------------------------------------------------------------------
+        */
+
+        unitPrice = parseFloat(matched.price) || 0;
+
+        updatePrice();
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Update Variation ID
+        |--------------------------------------------------------------------------
+        */
+
+        $('#variation-id').val(matched.id);
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Update Images
+        |--------------------------------------------------------------------------
+        */
+
+        updateVariationImages(matched);
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Stock
+        |--------------------------------------------------------------------------
+        */
+
+        updateStock(matched);
+
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Update Price
+    |--------------------------------------------------------------------------
+    */
+
+    function updatePrice() {
+
+        const qty =
+            parseInt(
+                $('.quantity-value').text()
+            ) || 1;
+
+        const total =
+            unitPrice * qty;
+
+        $('.total-price').text(
+            '$' + total.toFixed(2)
+        );
+
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Update Variation Images
+    |--------------------------------------------------------------------------
+    */
+
+    function updateVariationImages(variation) {
+
+        let images = variation.images;
+
+        if (!images) {
+            return;
+        }
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Decode JSON if necessary
+        |--------------------------------------------------------------------------
+        */
+
+        if (typeof images === 'string') {
+
+            try {
+
+                images = JSON.parse(images);
+
+            } catch (error) {
+
+                console.error(
+                    'Invalid variation images JSON:',
+                    error
+                );
+
+                return;
+            }
+        }
+
+
+        if (
+            !Array.isArray(images) ||
+            images.length === 0
+        ) {
+            return;
+        }
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Important:
+        | Backend already sends the raw image values.
+        | Convert them using the same PHP resolver before
+        | sending to JavaScript.
+        |--------------------------------------------------------------------------
+        */
+
+        const resolvedImages =
+            images
+                .filter(image => image)
+                .map(image => resolveImageUrl(image));
+
+
+        if (resolvedImages.length === 0) {
+            return;
+        }
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Main Image
+        |--------------------------------------------------------------------------
+        */
+
+        const mainImage =
+            document.getElementById('mainImage');
+
+        mainImage.src = resolvedImages[0];
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Thumbnails
+        |--------------------------------------------------------------------------
+        */
+
+        const thumbnailContainer =
+            document.getElementById(
+                'thumbnailContainer'
+            );
+
+        thumbnailContainer.innerHTML = '';
+
+
+        resolvedImages.forEach(function (image, index) {
+
+            const img =
+                document.createElement('img');
+
+            img.src = image;
+
+            img.alt =
+                @json($product->product_name);
+
+            img.className =
+                'thumbnail w-20 h-24 object-cover cursor-pointer border-2 rounded-lg';
+
+            if (index === 0) {
+                img.classList.add(
+                    'active-thumb'
+                );
+            }
+
+            img.onclick = function () {
+                changeImage(this);
+            };
+
+            img.onerror = function () {
+
+                this.onerror = null;
+
+                this.src =
+                    @json(asset('assets/images/no-image.png'));
+
+            };
+
+            thumbnailContainer.appendChild(img);
+
+        });
+
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Image URL Resolver
+    |--------------------------------------------------------------------------
+    |
+    | This mirrors the Laravel resolver:
+    |
+    | /products/x.jpg
+    |       -> /storage/products/x.jpg
+    |
+    | /cpxp/x.jpg
+    |       -> /storage/cpxp/x.jpg
+    |
+    | https://loveoffashion.net/cpxp/x.jpg
+    |       -> https://loveoffashion.net/storage/cpxp/x.jpg
+    |
+    | YUPOO / external URL
+    |       -> unchanged
+    |--------------------------------------------------------------------------
+    */
+
+    function resolveImageUrl(image) {
+
+        if (!image) {
+            return @json(asset('assets/images/no-image.png'));
+        }
+
+        image = String(image).trim();
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Absolute URL
+        |--------------------------------------------------------------------------
+        */
+
+        if (
+            image.startsWith('http://') ||
+            image.startsWith('https://')
+        ) {
+
+            try {
+
+                const url =
+                    new URL(image);
+
+                const currentHost =
+                    window.location.hostname;
+
+
+                /*
+                |--------------------------------------------------------------------------
+                | Our own domain
+                |--------------------------------------------------------------------------
+                */
+
+                if (
+                    url.hostname.toLowerCase() ===
+                    currentHost.toLowerCase()
+                ) {
+
+                    let path =
+                        url.pathname.replace(
+                            /^\/+/,
+                            ''
+                        );
+
+
+                    if (
+                        path.startsWith('storage/')
+                    ) {
+                        return '/' + path;
+                    }
+
+                    return '/storage/' + path;
+                }
+
+
+                /*
+                |--------------------------------------------------------------------------
+                | External URL
+                |--------------------------------------------------------------------------
+                */
+
+                return image;
+
+            } catch (error) {
+
+                return image;
+
+            }
+        }
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Relative URL
+        |--------------------------------------------------------------------------
+        */
+
+        image =
+            image.replace(/^\/+/, '');
+
+
+        if (
+            image.startsWith('storage/')
+        ) {
+            return '/' + image;
+        }
+
+
+        return '/storage/' + image;
+
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Update Stock
+    |--------------------------------------------------------------------------
+    */
+
+    function updateStock(variation) {
+
+        const button =
+            document.getElementById(
+                'addToCartBtn'
+            );
+
+        if (!button) {
+            return;
+        }
+
+
+        if (
+            parseInt(variation.in_stock) === 1
+        ) {
+
+            button.disabled = false;
+
+            button.textContent =
+                'ADD TO CART';
+
+            button.classList.remove(
+                'out-stock'
+            );
+
+        } else {
+
+            button.disabled = true;
+
+            button.textContent =
+                'OUT OF STOCK';
+
+            button.classList.add(
+                'out-stock'
+            );
+
+        }
+
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Reset Variation
+    |--------------------------------------------------------------------------
+    */
+
+    function resetVariationState() {
+
+        $('#variation-id').val('');
+
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Quantity + Button
+    |--------------------------------------------------------------------------
+    */
+
+    $('.increment').on('click', function () {
+
+        let qty =
+            parseInt(
+                $('.quantity-value').text()
+            ) || 1;
+
+        qty++;
+
+        $('.quantity-value').text(qty);
+
+        $('#form-qty').val(qty);
+
+        updatePrice();
+
     });
+
+
+    $('.decrement').on('click', function () {
+
+        let qty =
+            parseInt(
+                $('.quantity-value').text()
+            ) || 1;
+
+        qty =
+            Math.max(1, qty - 1);
+
+        $('.quantity-value').text(qty);
+
+        $('#form-qty').val(qty);
+
+        updatePrice();
+
+    });
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Change Main Image
+    |--------------------------------------------------------------------------
+    */
+
+    function changeImage(element) {
+
+        const mainImage =
+            document.getElementById(
+                'mainImage'
+            );
+
+        mainImage.src =
+            element.src;
+
+
+        document
+            .querySelectorAll('.thumbnail')
+            .forEach(function (img) {
+
+                img.classList.remove(
+                    'active-thumb'
+                );
+
+            });
+
+
+        element.classList.add(
+            'active-thumb'
+        );
+
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Prevent Invalid Variation Add To Cart
+    |--------------------------------------------------------------------------
+    */
+
+    $('#cartForm').on('submit', function (e) {
+
+        const variationId =
+            $('#variation-id').val();
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Only require variation when product actually has variants
+        |--------------------------------------------------------------------------
+        */
+
+        const hasVariations =
+            variations.length > 0;
+
+
+        if (
+            hasVariations &&
+            !variationId
+        ) {
+
+            e.preventDefault();
+
+            alert(
+                'Please select all product options before adding to cart.'
+            );
+
+            return false;
+        }
+
+    });
+
 </script>
+
 @endpush

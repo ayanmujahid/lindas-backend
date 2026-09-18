@@ -13,7 +13,7 @@
    @include('layouts.css')
    @stack('css')
 
-    <title>PURPE CAN APPAREL</title>
+    <title>Love Of Fashion - Welcome To Our Online Store. Happy Shopping.</title>
   </head>
 
   <body>
@@ -26,6 +26,38 @@
 @stack('js')
 
     </div>
+    
+    <!-- SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    @if(session('success'))
+        Swal.fire({
+            icon: 'success',
+            title: 'Success',
+            text: @json(session('success')),
+            position: 'top-end',
+            toast: true,
+            showConfirmButton: false,
+            timer: 4000,
+            timerProgressBar: true
+        });
+    @endif
+
+    @if(session('error'))
+        Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: @json(session('error')),
+            position: 'top-end',
+            toast: true,
+            showConfirmButton: false,
+            timer: 4000,
+            timerProgressBar: true
+        });
+    @endif
+</script>
+
 </body>
 </html>
 

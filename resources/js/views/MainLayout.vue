@@ -25,7 +25,7 @@
             class="text-center"
         >
             <v-card-text class="white--text pa-1">
-            {{ new Date().getFullYear() }} — <strong>Powered by WDV</strong>
+            {{ new Date().getFullYear() }} — <strong>Powered by Designatrix</strong>
             </v-card-text>
         </v-card>
         </v-footer>

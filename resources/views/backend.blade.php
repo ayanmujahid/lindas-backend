@@ -7,7 +7,7 @@
     <link href="{{ mix('/css/app.css') }}" rel="stylesheet">
     <link href="/css/responsive.css" rel="stylesheet">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, minimal-ui">
-    <title>Purple Can</title>
+    <title>LOVE OF FASHION - ADMIN DASHBOARD</title>
 </head>
 
 <body id="main">
